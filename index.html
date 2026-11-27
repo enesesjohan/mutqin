@@ -573,8 +573,8 @@
                 <!-- PENGATURAN BERITA ACARA TASMI' (TERMASUK TANDA TANGAN) -->
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
                     <div>
-                        <h3 class="font-bold text-slate-800 text-sm">⚙️ Pengaturan Berita Acara / Bukti Kelulusan Tasmi'</h3>
-                        <p class="text-xs text-slate-500">Data di bawah ini otomatis dipakai pada PDF berita acara tiap siswa (tersimpan real-time). Kolom penguji yang kosong akan dicetak sebagai titik-titik untuk diisi tangan.</p>
+                        <h3 class="font-bold text-slate-800 text-sm">⚙️ Pengaturan Surat Keterangan Hasil Tasmi'</h3>
+                        <p class="text-xs text-slate-500">Data di bawah ini otomatis dipakai pada PDF Surat Keterangan Hasil Tasmi' tiap siswa (tersimpan real-time). Kolom penguji yang kosong dicetak titik-titik untuk diisi tangan. Nomor surat default otomatis sesuai kaidah (001/SK-TASMI/XI/2026) dan dapat diubah per siswa lewat tombol ✏️ di kartu tasmi'.</p>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div>
@@ -983,8 +983,8 @@
                 <!-- PENGATURAN BERITA ACARA TASMI' (TERMASUK TANDA TANGAN) -->
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
                     <div>
-                        <h3 class="font-bold text-slate-800 text-sm">⚙️ Pengaturan Berita Acara / Bukti Kelulusan Tasmi'</h3>
-                        <p class="text-xs text-slate-500">Data di bawah ini otomatis dipakai pada PDF berita acara tiap siswa (tersimpan real-time &amp; sinkron dengan panel guru). Kolom penguji yang kosong akan dicetak sebagai titik-titik untuk diisi tangan.</p>
+                        <h3 class="font-bold text-slate-800 text-sm">⚙️ Pengaturan Surat Keterangan Hasil Tasmi'</h3>
+                        <p class="text-xs text-slate-500">Data di bawah ini otomatis dipakai pada PDF Surat Keterangan Hasil Tasmi' tiap siswa (tersimpan real-time &amp; sinkron dengan panel guru). Kolom penguji yang kosong dicetak titik-titik untuk diisi tangan. Nomor surat default otomatis sesuai kaidah (001/SK-TASMI/XI/2026) dan dapat diubah per siswa lewat tombol ✏️ di kartu tasmi'.</p>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div>
@@ -1087,6 +1087,14 @@
                     </div>
                     <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm">Simpan Password Baru</button>
                 </form>
+
+                <div class="border-t pt-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-bold text-slate-800 text-sm">📊 Kapasitas Database</h3>
+                        <button type="button" onclick="renderKapasitasDatabase()" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-600 font-bold px-2.5 py-1.5 rounded-lg text-[11px]">🔄 Perbarui</button>
+                    </div>
+                    <div id="kapasitasDbIsi" class="text-xs text-slate-600 space-y-2"></div>
+                </div>
             </div>
         </div>
 
@@ -1609,10 +1617,8 @@
             }
         });
 
-        function simpanKeFirebase() {
-            // Langsung perbarui tampilan pembagian kelompok sebelum & sesudah write ke cloud
-            sinkronkanPembagianKelompokRealtime();
-            db.ref('mutqin_data').set({
+        function susunPayloadDatabase() {
+            return {
                 halaqah: dataHalaqah,
                 info_halaqah: dataInfoHalaqah,
                 guru: dataGuru,
@@ -1625,7 +1631,63 @@
                 pengaturan_tasmi: pengaturanTasmi,
                 kelas6: dataKelas6,
                 password_admin: passwordAdmin
-            });
+            };
+        }
+
+        function simpanKeFirebase() {
+            // Langsung perbarui tampilan pembagian kelompok sebelum & sesudah write ke cloud
+            sinkronkanPembagianKelompokRealtime();
+            db.ref('mutqin_data').set(susunPayloadDatabase());
+            // Jika panel Keamanan Admin sedang terbuka, perbarui indikator kapasitas database
+            perbaruiTampilanKapasitasJikaTerlihat();
+        }
+
+        // ---- INDIKATOR KAPASITAS DATABASE (MENU KEAMANAN ADMIN) ----
+        function formatUkuranBytes(byte) {
+            if (byte < 1024) return byte + ' B';
+            if (byte < 1024 * 1024) return (byte / 1024).toFixed(1) + ' KB';
+            if (byte < 1024 * 1024 * 1024) return (byte / (1024 * 1024)).toFixed(1) + ' MB';
+            return (byte / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+        }
+
+        function renderKapasitasDatabase() {
+            const wadah = document.getElementById('kapasitasDbIsi');
+            if (!wadah) return;
+            const dipakai = new Blob([JSON.stringify(susunPayloadDatabase())]).size;
+            // Batas paket gratis (Spark) Firebase Realtime Database
+            const BATAS_SIMPAN = 1024 * 1024 * 1024;             // 1 GB penyimpanan
+            const BATAS_UNDUH_BULANAN = 10 * 1024 * 1024 * 1024; // 10 GB unduhan per bulan
+            const BATAS_KONEKSI = 100;                           // 100 koneksi simultan
+            const persen = Math.max(0.1, (dipakai / BATAS_SIMPAN) * 100);
+            const sisaUnduhan = Math.max(0, BATAS_UNDUH_BULANAN - dipakai);
+            const rasioBuka = sisaUnduhan / Math.max(dipakai, 1);
+            const warnaBar = persen >= 85 ? 'bg-rose-500' : persen >= 60 ? 'bg-amber-500' : 'bg-emerald-500';
+            const teksWarna = persen >= 85 ? 'text-rose-600' : persen >= 60 ? 'text-amber-600' : 'text-emerald-700';
+
+            wadah.innerHTML = `
+                <div>
+                    <div class="flex justify-between gap-2 mb-1">
+                        <span class="font-bold">Penyimpanan terpakai</span>
+                        <span class="font-bold ${teksWarna} whitespace-nowrap">${formatUkuranBytes(dipakai)} / 1 GB</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                        <div class="${warnaBar} h-3 rounded-full" style="width: ${Math.min(100, persen).toFixed(2)}%;"></div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 mt-0.5 text-right">${persen.toFixed(2)}% dari batas paket gratis</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1">
+                    <p>📦 <strong>Batas paket gratis (Spark):</strong> 1 GB penyimpanan • ${formatUkuranBytes(BATAS_UNDUH_BULANAN)} unduhan/bulan • ${BATAS_KONEKSI} koneksi simultan.</p>
+                    <p>⬇️ <strong>Estimasi unduhan:</strong> ± ${formatUkuranBytes(dipakai)} setiap kali aplikasi dibuka di sebuah perangkat. Sisa kuota unduhan bulan ini: ± ${formatUkuranBytes(sisaUnduhan)}${rasioBuka > 1000 ? ' (lebih dari 1.000x buka aplikasi)' : ` (± ${Math.floor(rasioBuka)}x buka aplikasi)`}.</p>
+                    <p>📁 <strong>Isi data:</strong> ${dataSantri.length} siswa • ${dataGuru.length} guru • ${dataHalaqah.length} halaqah • ${dataSetoran.length} setoran • ${dataTasmi.length} tasmi' • ${dataUjian.length} arsip ujian • ${dataPengumuman.length} pengumuman.</p>
+                    <p class="text-[10px] text-slate-400 italic">Angka di atas adalah perkiraan ukuran JSON aplikasi. Pemakaian resmi terbaru ada di Firebase Console → Realtime Database → Usage.</p>
+                </div>
+                ${persen >= 85 ? '<p class="text-rose-600 font-bold">⚠️ Penyimpanan hampir penuh — hapus data lama (arsip setoran/tasmi/ujian) atau tingkatkan paket Firebase.</p>' : ''}
+            `;
+        }
+
+        function perbaruiTampilanKapasitasJikaTerlihat() {
+            const panel = document.getElementById('panelAdminAkun');
+            if (panel && !panel.classList.contains('hidden')) renderKapasitasDatabase();
         }
 
         // =========================================================================
@@ -2178,6 +2240,7 @@
             if (tab === 'kelas6') renderKelas6('admin');
             if (tab === 'ujian') renderArsipUjian('admin');
             if (tab === 'pengumuman') renderPengumumanAdmin();
+            if (tab === 'akun') renderKapasitasDatabase();
         }
 
         function renderSemuaAdmin() {
@@ -4225,8 +4288,9 @@
                                     }
                                 </div>
                                 <input type="text" value="${escapeHtmlMutqin(t.catatan || '')}" onchange="updateFieldTasmi('${t.id}', 'catatan', this.value, '${peran}')" placeholder="Catatan penguji (mis. perlu muroja'ah surat tertentu)..." class="flex-grow border border-slate-300 rounded-lg px-2.5 py-2 text-xs bg-white">
-                                <div class="flex gap-2 flex-shrink-0">
-                                    <button onclick="cetakBeritaAcaraTasmi('${t.id}')" title="Cetak berita acara / bukti kelulusan tasmi' siswa ini" class="bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold px-3 py-2 rounded-lg text-[11px]">📄 Berita Acara</button>
+                                <div class="flex flex-wrap gap-2 flex-shrink-0">
+                                    <button onclick="cetakBeritaAcaraTasmi('${t.id}')" title="Cetak Surat Keterangan Hasil Tasmi' siswa ini" class="bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold px-3 py-2 rounded-lg text-[11px]">📄 Surat Hasil</button>
+                                    <button onclick="ubahNomorSuratTasmi('${t.id}', '${peran}')" title="Ubah nomor surat keterangan (kosongkan = otomatis sesuai kaidah)" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700 font-bold px-3 py-2 rounded-lg text-[10px]">✏️ No: ${escapeHtmlMutqin(nomorSuratTasmi(t))}</button>
                                     <button onclick="bukaModalInfoSiswa('${t.santriId}')" class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-600 font-bold px-3 py-2 rounded-lg text-[11px]">Info</button>
                                     <button onclick="hapusTasmi('${t.id}', '${peran}')" class="bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 font-bold px-3 py-2 rounded-lg text-[11px]">Hapus</button>
                                 </div>
@@ -4471,6 +4535,29 @@
             });
         }
 
+        // Nomor surat keterangan tasmi': default otomatis mengikuti kaidah penomoran surat Indonesia
+        // (nomor urut / kode surat / bulan Romawi / tahun), dapat diubah per siswa (tersimpan di item.nomorSurat).
+        function nomorSuratTasmi(item) {
+            const custom = String((item || {}).nomorSurat || '').trim();
+            if (custom) return custom;
+            const romawiBulan = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][new Date().getMonth()];
+            const urut = String(dataTasmi.indexOf(item) + 1).padStart(3, '0');
+            return `${urut}/SK-TASMI/${romawiBulan}/${new Date().getFullYear()}`;
+        }
+
+        function ubahNomorSuratTasmi(id, peran) {
+            const item = dataTasmi.find(t => t.id === id);
+            if (!item) return alert('Data tasmi\' tidak ditemukan.');
+            const sekarang = nomorSuratTasmi(item);
+            const baru = prompt(`Nomor surat keterangan untuk ${(item.santriNama || 'siswa')}:\n\nKosongkan untuk kembali ke nomor otomatis sesuai kaidah.`, sekarang);
+            if (baru === null) return; // pengguna membatalkan
+            const teks = String(baru).trim();
+            if (teks) item.nomorSurat = teks; else delete item.nomorSurat;
+            simpanKeFirebase();
+            renderTasmi(peran);
+            window.mutqinToast(teks ? `✅ Nomor surat diubah menjadi: ${teks}` : '✅ Nomor surat dikembalikan ke otomatis.');
+        }
+
         function cetakBeritaAcaraTasmi(id) {
             const item = dataTasmi.find(t => t.id === id);
             if (!item) return alert('Data tasmi\' tidak ditemukan.');
@@ -4482,9 +4569,8 @@
             const lulus = nilaiAkhir !== null && nilaiAkhir >= kkm;
             const tanggalSurat = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
             const tanggalUjiTeks = item.tanggalUji || item.tanggalDaftar || '-';
-            const romawiBulan = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][new Date().getMonth()];
-            const tahunKini = new Date().getFullYear();
-            const nomorSurat = `${String(dataTasmi.indexOf(item) + 1).padStart(3, '0')}/BA-TASMI/${romawiBulan}/${tahunKini}`;
+            const namaLembaga = (cfg.lembaga || 'MUTQIN').trim();
+            const nomorSurat = nomorSuratTasmi(item);
 
             // Urutan penguji: kolom "Penguji" pada kartu siswa lebih diutamakan, sisanya dari pengaturan
             const daftarPenguji = [
@@ -4498,7 +4584,7 @@
                 const ada = v !== '' && v !== undefined && v !== null && !isNaN(Number(v));
                 const pv = ada ? dapatkanPredikat(Number(v)) : null;
                 return `
-                    <tr>
+                    <tr style="page-break-inside: avoid; break-inside: avoid;">
                         <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">${i + 1}</td>
                         <td style="border: 1px solid #000; padding: 5px 8px;">${escapeHtmlMutqin(a.label)}</td>
                         <td style="border: 1px solid #000; padding: 5px 8px; text-align: center; font-weight: bold;">${ada ? escapeHtmlMutqin(v) : '-'}</td>
@@ -4516,83 +4602,104 @@
             ];
 
             const ttdPenguji = daftarPenguji.map(pg => `
-                <div style="width: 31%; text-align: center;">
+                <div style="width: 31.5%; text-align: center;">
                     <p style="margin: 0;">${pg.label},</p>
-                    <p style="margin: 44px 0 0 0; font-weight: bold; text-decoration: underline;">${pg.nama ? escapeHtmlMutqin(pg.nama) : '( ........................................ )'}</p>
+                    <p style="margin: 40px 0 0 0; font-weight: bold; text-decoration: underline;">${pg.nama ? escapeHtmlMutqin(pg.nama) : '( ........................................ )'}</p>
                 </div>
             `).join('');
 
             document.getElementById('isiBeritaTasmiPdf').innerHTML = `
                 <div style="text-align: center;">
-                    <h2 style="font-size: 16pt; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 1px;">${escapeHtmlMutqin(cfg.lembaga || 'MUTQIN')}</h2>
-                    ${cfg.alamat ? `<p style="font-size: 10pt; margin: 2px 0 0 0;">${escapeHtmlMutqin(cfg.alamat)}</p>` : ''}
+                    <h2 style="font-size: 15pt; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 1px;">${escapeHtmlMutqin(namaLembaga)}</h2>
+                    ${cfg.alamat ? `<p style="font-size: 9.5pt; margin: 2px 0 0 0;">${escapeHtmlMutqin(cfg.alamat)}</p>` : ''}
                 </div>
                 <div style="border-top: 3px solid #000; margin-top: 5px;"></div>
-                <div style="border-top: 1px solid #000; margin-top: 1.5px; margin-bottom: 16px;"></div>
+                <div style="border-top: 1px solid #000; margin-top: 1.5px; margin-bottom: 12px;"></div>
 
-                <div style="text-align: center; margin-bottom: 14px;">
-                    <h3 style="font-size: 13pt; font-weight: bold; margin: 0; text-decoration: underline;">BERITA ACARA TASMI' AL-QUR'AN</h3>
-                    <p style="font-size: 10.5pt; margin: 3px 0 0 0;">Nomor: ${escapeHtmlMutqin(nomorSurat)}</p>
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <h3 style="font-size: 12.5pt; font-weight: bold; margin: 0; text-decoration: underline;">SURAT KETERANGAN HASIL TASMI' AL-QUR'AN</h3>
+                    <p style="font-size: 10pt; margin: 3px 0 0 0;">Nomor: ${escapeHtmlMutqin(nomorSurat)}</p>
                 </div>
 
-                <p style="font-size: 10.5pt; margin: 0 0 10px 0; text-align: justify; line-height: 1.5;">Pada hari ini telah dilaksanakan ujian tasmi' (tahfizh sekali duduk) Al-Qur'an yang diselenggarakan oleh ${escapeHtmlMutqin(cfg.lembaga || 'MUTQIN')} kepada siswa dengan identitas sebagai berikut:</p>
+                <p style="font-size: 10.5pt; margin: 0 0 8px 0; text-align: justify; line-height: 1.45;">Yang bertanda tangan di bawah ini, Koordinator Bidang Tahfidz ${escapeHtmlMutqin(namaLembaga)}, menerangkan bahwa:</p>
 
-                <table style="width: 92%; margin: 0 auto 12px auto; border-collapse: collapse; font-size: 10.5pt;">
+                <table style="width: 92%; margin: 0 auto 10px auto; border-collapse: collapse; font-size: 10.5pt;">
                     ${identitas.map(([label, nilai]) => `
                         <tr>
-                            <td style="padding: 2.5px 6px; width: 34%;">${label}</td>
-                            <td style="padding: 2.5px 6px; width: 3%;">:</td>
-                            <td style="padding: 2.5px 6px; font-weight: bold;">${escapeHtmlMutqin(nilai)}</td>
+                            <td style="padding: 2px 6px; width: 34%;">${label}</td>
+                            <td style="padding: 2px 6px; width: 3%;">:</td>
+                            <td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(nilai)}</td>
                         </tr>
                     `).join('')}
                 </table>
 
-                <p style="font-size: 10.5pt; margin: 0 0 8px 0;">Adapun hasil penilaian tasmi' adalah sebagai berikut:</p>
-                <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-bottom: 10px;">
+                <p style="font-size: 10.5pt; margin: 0 0 7px 0;">Adapun hasil penilaian tasmi' siswa tersebut adalah sebagai berikut:</p>
+                <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-bottom: 9px;">
                     <thead>
                         <tr style="background-color: #f1f5f9;">
-                            <th style="border: 1px solid #000; padding: 5px 8px; width: 28px; text-align: center;">No</th>
-                            <th style="border: 1px solid #000; padding: 5px 8px; text-align: left;">Aspek Penilaian</th>
-                            <th style="border: 1px solid #000; padding: 5px 8px; width: 64px; text-align: center;">Nilai</th>
-                            <th style="border: 1px solid #000; padding: 5px 8px; width: 84px; text-align: center;">Predikat</th>
+                            <th style="border: 1px solid #000; padding: 4px 7px; width: 28px; text-align: center;">No</th>
+                            <th style="border: 1px solid #000; padding: 4px 7px; text-align: left;">Aspek Penilaian</th>
+                            <th style="border: 1px solid #000; padding: 4px 7px; width: 64px; text-align: center;">Nilai</th>
+                            <th style="border: 1px solid #000; padding: 4px 7px; width: 84px; text-align: center;">Predikat</th>
                         </tr>
                     </thead>
                     <tbody>
                         ${barisAspek}
                         <tr style="background-color: #f8fafc;">
-                            <td colspan="2" style="border: 1px solid #000; padding: 5px 8px; text-align: right; font-weight: bold;">Nilai Akhir (rata-rata)</td>
-                            <td style="border: 1px solid #000; padding: 5px 8px; text-align: center; font-weight: bold;">${nilaiAkhir !== null ? nilaiAkhir : '-'}</td>
-                            <td style="border: 1px solid #000; padding: 5px 8px; text-align: center; font-weight: bold;">${pred ? pred.latin : '-'}</td>
+                            <td colspan="2" style="border: 1px solid #000; padding: 4px 7px; text-align: right; font-weight: bold;">Nilai Akhir (rata-rata)</td>
+                            <td style="border: 1px solid #000; padding: 4px 7px; text-align: center; font-weight: bold;">${nilaiAkhir !== null ? nilaiAkhir : '-'}</td>
+                            <td style="border: 1px solid #000; padding: 4px 7px; text-align: center; font-weight: bold;">${pred ? pred.latin : '-'}</td>
                         </tr>
                     </tbody>
                 </table>
 
-                <p style="font-size: 10.5pt; margin: 0 0 6px 0; text-align: justify; line-height: 1.5;">
-                    Berdasarkan hasil penilaian di atas${nilaiAkhir !== null ? ` dengan nilai akhir <strong>${nilaiAkhir}</strong> (predikat <strong>${pred.latin}</strong>) dan KKM kelulusan tasmi' <strong>${kkm}</strong>` : ''}: siswa dinyatakan
+                <p style="font-size: 10.5pt; margin: 3px 0 0 0; text-align: justify; line-height: 1.45;">
+                    Berdasarkan hasil penilaian di atas${nilaiAkhir !== null ? ` dengan nilai akhir <strong>${nilaiAkhir}</strong> (predikat <strong>${pred.latin}</strong>)` : ''}, siswa dinyatakan
                     <strong style="text-transform: uppercase;">${lulus ? 'LULUS TASMI\'' : 'BELUM LULUS TASMI\''}</strong>
                     ${nilaiAkhir !== null ? ` pada <strong>Juz ${escapeHtmlMutqin(item.juz || '-')}</strong>` : '(menunggu kelengkapan nilai aspek)'}.
                 </p>
-                ${item.catatan ? `<p style="font-size: 10pt; margin: 0 0 6px 0; line-height: 1.5;"><em>Catatan penguji: ${escapeHtmlMutqin(item.catatan)}</em></p>` : ''}
-                <p style="font-size: 10.5pt; margin: 0 0 14px 0; text-align: justify; line-height: 1.5;">Berita acara ini dibuat untuk dipergunakan sebagai bukti kelulusan tasmi' dan diarsipkan sebagaimana mestinya.</p>
+                ${item.catatan ? `<p style="font-size: 9.5pt; margin: 5px 0 0 0; line-height: 1.4;"><em>Catatan penguji: ${escapeHtmlMutqin(item.catatan)}</em></p>` : ''}
+                <p style="font-size: 10pt; margin: 6px 0 0 0; text-align: justify; line-height: 1.45;">Demikian surat keterangan hasil tasmi' ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
 
-                <div style="width: 100%; display: flex; justify-content: flex-end; page-break-inside: avoid; break-inside: avoid;">
-                    <div style="width: 42%; text-align: center;">
-                        <p style="margin: 0;">${escapeHtmlMutqin(cfg.tempat || 'Kotagajah')}, ${tanggalSurat}</p>
-                        <p style="margin: 0;">Koordinator Bidang Tahfidz,</p>
-                        <p style="margin: 44px 0 0 0; font-weight: bold; text-decoration: underline;">${cfg.koordinator ? escapeHtmlMutqin(cfg.koordinator) : '( ........................................ )'}</p>
+                <!-- Blok tanda tangan: utuh (koordinator kanan, lalu baris 3 penguji) — jika ruang
+                     halaman tidak cukup, seluruh blok diturunkan utuh ke halaman berikutnya. -->
+                <div id="blokTtdTasmi" style="margin-top: 10px;">
+                    <div style="width: 100%; display: flex; justify-content: flex-end;">
+                        <div style="width: 42%; text-align: center;">
+                            <p style="margin: 0;">${escapeHtmlMutqin(cfg.tempat || 'Kotagajah')}, ${tanggalSurat}</p>
+                            <p style="margin: 0;">Koordinator Bidang Tahfidz,</p>
+                            <p style="margin: 40px 0 0 0; font-weight: bold; text-decoration: underline;">${cfg.koordinator ? escapeHtmlMutqin(cfg.koordinator) : '( ........................................ )'}</p>
+                        </div>
                     </div>
-                </div>
-                <div style="width: 100%; display: flex; justify-content: space-between; margin-top: 10px;">
-                    ${ttdPenguji}
+                    <div style="width: 100%; display: flex; justify-content: space-between; margin-top: 14px;">
+                        ${ttdPenguji}
+                    </div>
                 </div>
             `;
 
             const element = document.getElementById('pdfBeritaTasmiContainer');
             element.style.display = 'block';
             element.style.padding = '0 14px';
+
+            // Pemisah halaman eksplisit yang terukur saat runtime. html2pdf merapikan lebar elemen ke
+            // lebar pakai halaman A4 (194mm ≈ 733.7px @96dpi) sebelum merender, sehingga tinggi konten
+            // HARUS diukur pada lebar yang sama. Bila tinggi keseluruhan surat melebihi ruang teraman
+            // satu halaman (277mm), blok tanda tangan diturunkan UTUH ke halaman berikutnya
+            // (mekanisme html2pdf__page-break yang selalu dihormati, tidak bergantung pada CSS avoid).
+            const isiPdf = document.getElementById('isiBeritaTasmiPdf');
+            const LEBAR_KANVAS_PX = 733.7; // 194mm pada 96dpi — lebar efektif kanvas html2pdf
+            element.style.width = LEBAR_KANVAS_PX + 'px';
+            const tinggiIsi = isiPdf.scrollHeight;
+            const tinggiAman = Math.floor(277 * LEBAR_KANVAS_PX / 194 * 0.96); // ≈ 1004px ruang teraman
+            if (tinggiIsi > tinggiAman) {
+                const blokTtd = document.getElementById('blokTtdTasmi');
+                if (blokTtd) blokTtd.insertAdjacentHTML('beforebegin', '<div class="html2pdf__page-break"></div>');
+            }
+
+            window.mutqinToast('⏳ Membuat PDF Surat Keterangan Hasil Tasmi\' — mohon tunggu, unduhan akan dimulai otomatis.');
             html2pdf().set({
                 margin: [10, 8, 10, 8],
-                filename: `Berita_Acara_Tasmi_${(item.santriNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+                filename: `Surat_Keterangan_Hasil_Tasmi_${(item.santriNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: { scale: 2 },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
@@ -4600,9 +4707,11 @@
             }).from(element).save().then(() => {
                 element.style.display = 'none';
                 element.style.padding = '0';
+                element.style.width = '';
             }).catch(() => {
                 element.style.display = 'none';
                 element.style.padding = '0';
+                element.style.width = '';
             });
         }
         // =========================================================================
@@ -4780,13 +4889,14 @@
             return (dataKelas6.nilai[santriId] || {})[namaSurah];
         }
 
-        function kelas6RenderNilai(peran) {
+        function kelas6RenderNilai(peran, paksa = false) {
             const suf = sufiksPeran(peran);
             const wadah = document.getElementById('k6NilaiArea' + suf);
             if (!wadah) return;
             // Jangan bangun ulang saat pengguna sedang mengisi nilai di area ini (fokus tidak boleh hilang);
             // predikat & state sudah diperbarui langsung oleh handler input.
-            if (wadah.contains(document.activeElement)) return;
+            // Tindakan tambah/hapus baris memanggil dengan paksa=true agar hasilnya langsung tampil di layar.
+            if (!paksa && wadah.contains(document.activeElement)) return;
             const idSantri = kelas6SiswaTerpilih(peran);
             const s = dataSantri.find(x => x.id === idSantri);
 
@@ -4970,15 +5080,27 @@
                 nilai: isNaN(nilai) ? '' : nilai
             });
             simpanKeFirebase();
-            kelas6RenderNilai(peran);
-            window.mutqinToast(`✅ ${surah} (Juz ${juz}) ditambahkan.`);
+            kelas6RenderNilai(peran, true); // paksa agar baris baru langsung tampil (fokus masih di tombol Tambah)
+            window.mutqinToast(`✅ ${surah} (${juz}) berhasil ditambahkan ke daftar surat lainnya.`);
+            // Kolom nama surat, ayat & nilai dikosongkan; kolom juz dipertahankan untuk penambahan berurutan
+            ['k6SurahLain' + suf, 'k6AyatDari' + suf, 'k6AyatSampai' + suf, 'k6NilaiLain' + suf].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            const elJuz = document.getElementById('k6JuzLain' + suf);
+            if (elJuz) elJuz.value = juz;
         }
 
         function kelas6HapusBarisLain(santriId, entryId, peran) {
-            if (!dataKelas6.tambahan[santriId]) return;
+            const item = (dataKelas6.tambahan[santriId] || []).find(b => b.id === entryId);
+            if (!item) {
+                kelas6RenderNilai(peran, true);
+                return alert('Baris surat tidak ditemukan — kemungkinan sudah dihapus sebelumnya.');
+            }
             dataKelas6.tambahan[santriId] = dataKelas6.tambahan[santriId].filter(b => b.id !== entryId);
             simpanKeFirebase();
-            kelas6RenderNilai(peran);
+            kelas6RenderNilai(peran, true); // paksa agar baris yang dihapus langsung hilang dari layar
+            window.mutqinToast(`🗑️ ${item.surah} (${item.juz || '-'}) berhasil dihapus dari daftar surat lainnya.`);
         }
 
         function kelas6UbahKonfig(field, nilai) {
@@ -5060,6 +5182,10 @@
             return (v !== '' && v !== undefined && v !== null && !isNaN(Number(v))) ? Number(v) : null;
         }
 
+        // Batas baris Juz 30 yang diletakkan di halaman pertama agar kop + identitas + Juz 29
+        // dijamin muat dalam satu halaman A4 portrait (sisanya mengalir utuh ke halaman berikutnya, tidak pernah terpotong).
+        const BARIS_B_HALAMAN_SATU = 12;
+
         function kelas6HalamanPdf(idSantri, terakhir = true) {
             const s = dataSantri.find(x => x.id === idSantri);
             if (!s) return '';
@@ -5067,9 +5193,8 @@
             const guruText = (cfg.guruKelas || '').trim() || (dataGuru.filter(g => g.halaqah === s.halaqah).map(g => g.nama).join(', ') || '-');
             const ringkas = kelas6Ringkasan(idSantri);
             const tanggalSurat = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-            const breakStyle = terakhir ? '' : 'page-break-after: always;';
 
-            const tabelNilai = (judul, daftar, denganJuz) => `
+            const tabelNilai = (judul, daftar, denganJuz, mulaiNomor = 1) => `
                 <h4 style="font-size: 10.5pt; font-weight: bold; margin: 10px 0 5px 0;">${judul}</h4>
                 <table style="width: 100%; border-collapse: collapse; font-size: 9.5pt;">
                     <thead>
@@ -5088,7 +5213,7 @@
                             const ayat = b.ayatDari || b.ayatSampai ? `${b.ayatDari || '-'}-${b.ayatSampai || '-'}` : '—';
                             return `
                                 <tr style="page-break-inside: avoid; break-inside: avoid;">
-                                    <td style="border: 1px solid #000; padding: 3px 6px; text-align: center;">${i + 1}</td>
+                                    <td style="border: 1px solid #000; padding: 3px 6px; text-align: center;">${mulaiNomor + i}</td>
                                     ${denganJuz ? `<td style="border: 1px solid #000; padding: 3px 6px; text-align: center;">${escapeHtmlMutqin(b.juz || '-')}</td>` : ''}
                                     <td style="border: 1px solid #000; padding: 3px 6px; font-weight: 600;">${escapeHtmlMutqin(b.surah)}</td>
                                     <td style="border: 1px solid #000; padding: 3px 6px; text-align: center;">${ayat}</td>
@@ -5101,63 +5226,92 @@
                 </table>
             `;
 
-            return `
-                <div style="${breakStyle}">
-                    <div style="text-align: center;">
-                        <h2 style="font-size: 15pt; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 1px;">${escapeHtmlMutqin(cfg.lembaga || 'MUTQIN')}</h2>
-                        ${cfg.alamat ? `<p style="font-size: 9.5pt; margin: 2px 0 0 0;">${escapeHtmlMutqin(cfg.alamat)}</p>` : ''}
+            const kopIdentitas = `
+                <div style="text-align: center;">
+                    <h2 style="font-size: 15pt; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 1px;">${escapeHtmlMutqin(cfg.lembaga || 'MUTQIN')}</h2>
+                    ${cfg.alamat ? `<p style="font-size: 9.5pt; margin: 2px 0 0 0;">${escapeHtmlMutqin(cfg.alamat)}</p>` : ''}
+                </div>
+                <div style="border-top: 3px solid #000; margin-top: 5px;"></div>
+                <div style="border-top: 1px solid #000; margin-top: 1.5px; margin-bottom: 12px;"></div>
+
+                <div style="text-align: center; margin-bottom: 12px;">
+                    <h3 style="font-size: 12.5pt; font-weight: bold; margin: 0; text-decoration: underline;">LAPORAN CAPAIAN HAFALAN AL-QUR'AN</h3>
+                    <p style="font-size: 10.5pt; margin: 3px 0 0 0;">Siswa Kelas 6 — Tahun ${new Date().getFullYear()}</p>
+                </div>
+
+                <table style="width: 94%; margin: 0 auto 10px auto; border-collapse: collapse; font-size: 10pt;">
+                    <tr><td style="padding: 2px 6px; width: 30%;">Nama Siswa</td><td style="padding: 2px 6px; width: 3%;">:</td><td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(s.nama)}</td></tr>
+                    <tr><td style="padding: 2px 6px;">Kelompok Halaqah</td><td style="padding: 2px 6px;">:</td><td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(s.halaqah || '-')}</td></tr>
+                    <tr><td style="padding: 2px 6px;">Guru Pembimbing</td><td style="padding: 2px 6px;">:</td><td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(guruText)}</td></tr>
+                    <tr><td style="padding: 2px 6px;">Tingkatan Syahadah</td><td style="padding: 2px 6px;">:</td><td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(syahadahSiswa(s))}</td></tr>
+                    <tr><td style="padding: 2px 6px;">Kelas</td><td style="padding: 2px 6px;">:</td><td style="padding: 2px 6px; font-weight: bold;">6 (Enam)</td></tr>
+                </table>
+            `;
+
+            const blokBawahIsi = `
+                <table style="width: 60%; border-collapse: collapse; font-size: 10pt; margin-top: 10px;">
+                    <tr style="page-break-inside: avoid; break-inside: avoid;"><td style="border: 1px solid #000; padding: 4px 8px;">Jumlah surah dinilai</td><td style="border: 1px solid #000; padding: 4px 8px; text-align: center; font-weight: bold;">${ringkas.jumlahDinilai} / ${ringkas.totalSurah}</td></tr>
+                    <tr style="page-break-inside: avoid; break-inside: avoid;"><td style="border: 1px solid #000; padding: 4px 8px;">Rata-rata Juz 29</td><td style="border: 1px solid #000; padding: 4px 8px; text-align: center; font-weight: bold;">${ringkas.rata29 !== null ? ringkas.rata29 : '-'}</td></tr>
+                    <tr style="page-break-inside: avoid; break-inside: avoid;"><td style="border: 1px solid #000; padding: 4px 8px;">Rata-rata Juz 30</td><td style="border: 1px solid #000; padding: 4px 8px; text-align: center; font-weight: bold;">${ringkas.rata30 !== null ? ringkas.rata30 : '-'}</td></tr>
+                    <tr style="page-break-inside: avoid; break-inside: avoid;"><td style="border: 1px solid #000; padding: 4px 8px; font-weight: bold;">Rata-rata keseluruhan</td><td style="border: 1px solid #000; padding: 4px 8px; text-align: center; font-weight: bold;">${ringkas.rataTotal !== null ? `${ringkas.rataTotal} (${escapeHtmlMutqin(ringkas.predikat)})` : '-'}</td></tr>
+                </table>
+
+                <p style="font-size: 10pt; margin: 12px 0 0 0; text-align: justify; line-height: 1.5;">Demikian laporan capaian hafalan siswa kelas 6 ini kami sampaikan untuk menjadi bahan informasi orang tua/wali serta bahan tindak lanjut pembinaan tahfizh selanjutnya.</p>
+
+                <div style="width: 100%; display: flex; justify-content: space-between; margin-top: 14px;">
+                    <div style="width: 45%; text-align: center;">
+                        <p style="margin: 0;">Guru Pembimbing,</p>
+                        <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${escapeHtmlMutqin(guruText !== '-' ? guruText : '( ........................................ )')}</p>
                     </div>
-                    <div style="border-top: 3px solid #000; margin-top: 5px;"></div>
-                    <div style="border-top: 1px solid #000; margin-top: 1.5px; margin-bottom: 12px;"></div>
-
-                    <div style="text-align: center; margin-bottom: 12px;">
-                        <h3 style="font-size: 12.5pt; font-weight: bold; margin: 0; text-decoration: underline;">LAPORAN CAPAIAN HAFALAN AL-QUR'AN</h3>
-                        <p style="font-size: 10.5pt; margin: 3px 0 0 0;">Siswa Kelas 6 — Tahun ${new Date().getFullYear()}</p>
-                    </div>
-
-                    <table style="width: 94%; margin: 0 auto 10px auto; border-collapse: collapse; font-size: 10pt;">
-                        <tr><td style="padding: 2px 6px; width: 30%;">Nama Siswa</td><td style="padding: 2px 6px; width: 3%;">:</td><td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(s.nama)}</td></tr>
-                        <tr><td style="padding: 2px 6px;">Kelompok Halaqah</td><td style="padding: 2px 6px;">:</td><td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(s.halaqah || '-')}</td></tr>
-                        <tr><td style="padding: 2px 6px;">Guru Pembimbing</td><td style="padding: 2px 6px;">:</td><td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(guruText)}</td></tr>
-                        <tr><td style="padding: 2px 6px;">Tingkatan Syahadah</td><td style="padding: 2px 6px;">:</td><td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(syahadahSiswa(s))}</td></tr>
-                        <tr><td style="padding: 2px 6px;">Kelas</td><td style="padding: 2px 6px;">:</td><td style="padding: 2px 6px; font-weight: bold;">6 (Enam)</td></tr>
-                    </table>
-
-                    ${tabelNilai("A. Muroja'ah / Setoran Juz 29", ringkas.baris29, false)}
-                    ${tabelNilai("B. Muroja'ah / Setoran Juz 30 (Juz 'Amma)", ringkas.baris30, false)}
-                    ${ringkas.barisLain.length ? tabelNilai('C. Juz &amp; Surat Lainnya (di luar Juz 29-30)', ringkas.barisLain, true) : ''}
-
-                    <!-- Rekap, penutup & tanda tangan dalam satu blok agar tidak pernah terbelah antar halaman -->
-                    <div style="page-break-inside: avoid; break-inside: avoid;">
-                        <table style="width: 60%; border-collapse: collapse; font-size: 10pt; margin-top: 10px;">
-                            <tr><td style="border: 1px solid #000; padding: 4px 8px;">Jumlah surah dinilai</td><td style="border: 1px solid #000; padding: 4px 8px; text-align: center; font-weight: bold;">${ringkas.jumlahDinilai} / ${ringkas.totalSurah}</td></tr>
-                            <tr><td style="border: 1px solid #000; padding: 4px 8px;">Rata-rata Juz 29</td><td style="border: 1px solid #000; padding: 4px 8px; text-align: center; font-weight: bold;">${ringkas.rata29 !== null ? ringkas.rata29 : '-'}</td></tr>
-                            <tr><td style="border: 1px solid #000; padding: 4px 8px;">Rata-rata Juz 30</td><td style="border: 1px solid #000; padding: 4px 8px; text-align: center; font-weight: bold;">${ringkas.rata30 !== null ? ringkas.rata30 : '-'}</td></tr>
-                            <tr><td style="border: 1px solid #000; padding: 4px 8px; font-weight: bold;">Rata-rata keseluruhan</td><td style="border: 1px solid #000; padding: 4px 8px; text-align: center; font-weight: bold;">${ringkas.rataTotal !== null ? `${ringkas.rataTotal} (${escapeHtmlMutqin(ringkas.predikat)})` : '-'}</td></tr>
-                        </table>
-
-                        <p style="font-size: 10pt; margin: 12px 0 0 0; text-align: justify; line-height: 1.5;">Demikian laporan capaian hafalan siswa kelas 6 ini kami sampaikan untuk menjadi bahan informasi orang tua/wali serta bahan tindak lanjut pembinaan tahfizh selanjutnya.</p>
-
-                        <div style="width: 100%; display: flex; justify-content: space-between; margin-top: 14px;">
-                            <div style="width: 45%; text-align: center;">
-                                <p style="margin: 0;">Guru Pembimbing,</p>
-                                <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${escapeHtmlMutqin(guruText !== '-' ? guruText : '( ........................................ )')}</p>
-                            </div>
-                            <div style="width: 45%; text-align: center;">
-                                <p style="margin: 0;">${escapeHtmlMutqin(cfg.tempat || 'Kotagajah')}, ${tanggalSurat}</p>
-                                <p style="margin: 0;">Koordinator Bidang Tahfidz,</p>
-                                <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${cfg.koordinator ? escapeHtmlMutqin(cfg.koordinator) : '( ........................................ )'}</p>
-                            </div>
-                        </div>
+                    <div style="width: 45%; text-align: center;">
+                        <p style="margin: 0;">${escapeHtmlMutqin(cfg.tempat || 'Kotagajah')}, ${tanggalSurat}</p>
+                        <p style="margin: 0;">Koordinator Bidang Tahfidz,</p>
+                        <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${cfg.koordinator ? escapeHtmlMutqin(cfg.koordinator) : '( ........................................ )'}</p>
                     </div>
                 </div>
             `;
+
+            const baris30Hal1 = ringkas.baris30.slice(0, BARIS_B_HALAMAN_SATU);
+            const baris30Hal2 = ringkas.baris30.slice(BARIS_B_HALAMAN_SATU);
+
+            // Estimasi tinggi halaman kedua (piksel). Jika sisa Juz 30 + bagian C diperkirakan menyisakan
+            // ruang kurang dari ±350px untuk blok rekap+penutup+tanda tangan, blok bawah diberi
+            // pemisah halaman eksplisit agar SELALU utuh di halaman berikutnya (tidak pernah terpotong).
+            const tinggiEstimasiHalamanDua = 85
+                + baris30Hal2.length * 29
+                + (ringkas.barisLain.length ? 90 + ringkas.barisLain.length * 29 : 0);
+            const pindahBlokBawah = tinggiEstimasiHalamanDua > 900;
+
+            // HALAMAN 1: kop, identitas, Juz 29, dan awal Juz 30 (jumlah baris tetap agar selalu muat)
+            const halamanSatu = `
+                <div>
+                    ${kopIdentitas}
+                    ${tabelNilai("A. Muroja'ah / Setoran Juz 29", ringkas.baris29, false)}
+                    ${tabelNilai("B. Muroja'ah / Setoran Juz 30 (Juz 'Amma)", baris30Hal1, false)}
+                </div>
+                <div class="html2pdf__page-break"></div>
+            `;
+
+            // HALAMAN 2 dst: sisa Juz 30 + juz/surat lainnya, lalu rekap, penutup & tanda tangan
+            // (blok bawah diturunkan utuh ke halaman berikutnya bila ruang tidak cukup).
+            const isiHalamanDua = `
+                <div>
+                    ${baris30Hal2.length ? tabelNilai("B. Muroja'ah / Setoran Juz 30 (Juz 'Amma) — lanjutan", baris30Hal2, false, BARIS_B_HALAMAN_SATU + 1) : ''}
+                    ${ringkas.barisLain.length ? tabelNilai('C. Juz &amp; Surat Lainnya (di luar Juz 29-30)', ringkas.barisLain, true) : ''}
+                    ${pindahBlokBawah ? '' : blokBawahIsi}
+                </div>
+                ${pindahBlokBawah ? `<div class="html2pdf__page-break"></div><div>${blokBawahIsi}</div>` : ''}
+                ${terakhir ? '' : '<div class="html2pdf__page-break"></div>'}
+            `;
+
+            return halamanSatu + isiHalamanDua;
         }
 
         function kelas6JalankanPdf(htmlHalaman, namaFile) {
             document.getElementById('isiKelas6Pdf').innerHTML = htmlHalaman;
             const element = document.getElementById('pdfKelas6Container');
             element.style.display = 'block';
+            window.mutqinToast('⏳ Membuat PDF ' + namaFile + ' — mohon tunggu, unduhan akan dimulai otomatis.');
             html2pdf().set({
                 margin: [10, 8, 10, 8],
                 filename: namaFile,
