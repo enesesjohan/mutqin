@@ -273,6 +273,7 @@
                 <button onclick="switchTabGuru('tasmi')" id="tabGuruBtnTasmi" class="px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition">🎙️ Tasmi'</button>
                 <button onclick="switchTabGuru('kelas6')" id="tabGuruBtnKelas6" class="px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition">🏫 Kelas 6</button>
                 <button onclick="switchTabGuru('pengumuman')" id="tabGuruBtnPengumuman" class="px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition">📢 Pengumuman</button>
+                <button onclick="switchTabGuru('surat')" id="tabGuruBtnSurat" class="px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition">📄 Surat &amp; Kop</button>
             </nav>
 
             <!-- TAB GURU 1: INPUT SETORAN HARIAN -->
@@ -569,52 +570,15 @@
                     </div>
                     <p class="text-[11px] text-slate-500 italic">Nilai akhir tasmi' = rata-rata nilai seluruh aspek (Kelancaran, Tajwid, Makhraj, Fashohah, Adab). Predikat muncul otomatis sebagaimana setoran harian.</p>
                 </div>
-
-                <!-- PENGATURAN BERITA ACARA TASMI' (TERMASUK TANDA TANGAN) -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                    <div>
-                        <h3 class="font-bold text-slate-800 text-sm">⚙️ Pengaturan Surat Keterangan Hasil Tasmi'</h3>
-                        <p class="text-xs text-slate-500">Data di bawah ini otomatis dipakai pada PDF Surat Keterangan Hasil Tasmi' tiap siswa (tersimpan real-time). Kolom penguji yang kosong dicetak titik-titik untuk diisi tangan. Nomor surat default otomatis sesuai kaidah (001/SK-TASMI/XI/2026) dan dapat diubah per siswa lewat tombol ✏️ di kartu tasmi'.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lembaga</label>
-                            <input type="text" id="tasmiCfgLembagaGuru" oninput="ubahPengaturanTasmi('lembaga', this.value)" placeholder="Contoh: MTs Darul Qur'an" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lembaga</label>
-                            <input type="text" id="tasmiCfgAlamatGuru" oninput="ubahPengaturanTasmi('alamat', this.value)" placeholder="Contoh: Kotagajah, Lampung Tengah" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Koordinator Bidang Tahfidz</label>
-                            <input type="text" id="tasmiCfgKoordinatorGuru" oninput="ubahPengaturanTasmi('koordinator', this.value)" placeholder="Nama koordinator" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat Tanda Tangan</label>
-                            <input type="text" id="tasmiCfgTempatGuru" oninput="ubahPengaturanTasmi('tempat', this.value)" placeholder="Contoh: Kotagajah" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji 1</label>
-                            <input type="text" id="tasmiCfgPenguji1Guru" oninput="ubahPengaturanTasmi('penguji1', this.value)" placeholder="Kosongkan = pakai kolom Penguji di kartu siswa" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji 2</label>
-                            <input type="text" id="tasmiCfgPenguji2Guru" oninput="ubahPengaturanTasmi('penguji2', this.value)" placeholder="Nama penguji kedua" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji 3</label>
-                            <input type="text" id="tasmiCfgPenguji3Guru" oninput="ubahPengaturanTasmi('penguji3', this.value)" placeholder="Nama penguji ketiga" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">KKM Kelulusan Tasmi' (0-100)</label>
-                            <input type="number" min="0" max="100" id="tasmiCfgKkmGuru" oninput="ubahPengaturanTasmi('kkm', this.value)" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white font-bold text-emerald-700">
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <!-- TAB GURU: KELAS 6 (CAPAIAN HAFALAN JUZ 29 & 30) -->
             <div id="panelGuruKelas6" class="hidden space-y-5"></div>
+
+            <!-- TAB GURU: SURAT & KOP (pengaturan surat tasmi' + laporan kelas 6, menu terpisah di paling ujung) -->
+            <div id="panelGuruSurat" class="hidden space-y-5">
+                <div id="wadahMenuSuratGuru"></div>
+            </div>
 
             <!-- TAB GURU 7: PENGUMUMAN UNTUK SISWA -->
             <div id="panelGuruPengumuman" class="hidden space-y-5">
@@ -700,6 +664,7 @@
                 <button onclick="switchTabAdmin('ujian')" id="tabAdminBtnUjian" class="px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition">📜 Arsip Ujian</button>
                 <button onclick="switchTabAdmin('pengumuman')" id="tabAdminBtnPengumuman" class="px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition">📢 Pengumuman</button>
                 <button onclick="switchTabAdmin('akun')" id="tabAdminBtnAkun" class="px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition">🔒 Keamanan Admin</button>
+                <button onclick="switchTabAdmin('surat')" id="tabAdminBtnSurat" class="px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition">📄 Surat &amp; Kop</button>
             </nav>
 
             <!-- TAB ADMIN 1: MONITORING SEMUA SETORAN -->
@@ -979,45 +944,147 @@
                     </div>
                     <p class="text-[11px] text-slate-500 italic">Nilai akhir tasmi' = rata-rata nilai seluruh aspek (Kelancaran, Tajwid, Makhraj, Fashohah, Adab). Predikat muncul otomatis sebagaimana setoran harian.</p>
                 </div>
+            </div>
 
-                <!-- PENGATURAN BERITA ACARA TASMI' (TERMASUK TANDA TANGAN) -->
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                    <div>
-                        <h3 class="font-bold text-slate-800 text-sm">⚙️ Pengaturan Surat Keterangan Hasil Tasmi'</h3>
-                        <p class="text-xs text-slate-500">Data di bawah ini otomatis dipakai pada PDF Surat Keterangan Hasil Tasmi' tiap siswa (tersimpan real-time &amp; sinkron dengan panel guru). Kolom penguji yang kosong dicetak titik-titik untuk diisi tangan. Nomor surat default otomatis sesuai kaidah (001/SK-TASMI/XI/2026) dan dapat diubah per siswa lewat tombol ✏️ di kartu tasmi'.</p>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lembaga</label>
-                            <input type="text" id="tasmiCfgLembagaAdmin" oninput="ubahPengaturanTasmi('lembaga', this.value)" placeholder="Contoh: MTs Darul Qur'an" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+            <!-- TAB ADMIN: SURAT & KOP (kop tasmi' + laporan kelas 6 disamakan, menu terpisah di paling ujung) -->
+            <div id="panelAdminSurat" class="hidden space-y-5">
+                <div id="wadahMenuSuratAdmin">
+                    <div id="menuSuratRoot" class="space-y-4">
+                        <!-- HEADER: judul + status simpan + tombol simpan -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                <div>
+                                    <h3 class="font-bold text-slate-800 text-base">📄 Surat &amp; Kop — Pengaturan Bersama</h3>
+                                    <p class="text-xs text-slate-500 mt-1">Semua pengaturan di menu ini otomatis dipakai oleh <strong>Surat Keterangan Hasil Tasmi'</strong> dan <strong>Laporan Capaian Hafalan Kelas 6</strong> (kop disamakan). Ubah dengan santai — tidak tersimpan ke database sampai Anda menekan tombol <strong>💾 Simpan Perubahan</strong>.</p>
+                                </div>
+                                <div class="flex flex-col sm:items-end gap-2 flex-shrink-0">
+                                    <span id="statusSimpanSurat" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✅ Semua perubahan tersimpan</span>
+                                    <button id="btnSimpanSurat" onclick="simpanPengaturanSurat()" title="Simpan semua pengaturan surat ke database" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-sm">💾 Simpan Perubahan</button>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lembaga</label>
-                            <input type="text" id="tasmiCfgAlamatAdmin" oninput="ubahPengaturanTasmi('alamat', this.value)" placeholder="Contoh: Kotagajah, Lampung Tengah" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+
+                        <!-- 1. IDENTITAS & BARIS KOP -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">1️⃣ Identitas &amp; Baris Kop Surat</h4>
+                                <p class="text-xs text-slate-500">Kop tercetak di kepala surat: <strong>Nama Lembaga</strong> (baris besar) → Bidang/Unit → Alamat → Kontak. Baris yang dikosongkan otomatis dilewati.</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lembaga (baris 1 kop)</label>
+                                    <input type="text" id="tasmiCfgLembagaAdmin" oninput="ubahPengaturanTasmi('lembaga', this.value)" placeholder="Contoh: MTs Darul Qur'an" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Bidang / Unit (baris 2 kop)</label>
+                                    <input type="text" id="tasmiCfgBidangAdmin" oninput="ubahPengaturanTasmi('bidang', this.value)" placeholder="Contoh: Bidang Tahfidz Al-Qur'an" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lembaga (baris 3 kop)</label>
+                                    <input type="text" id="tasmiCfgAlamatAdmin" oninput="ubahPengaturanTasmi('alamat', this.value)" placeholder="Contoh: Kotagajah, Lampung Tengah" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Kontak (baris 4 kop: telp/email/web)</label>
+                                    <input type="text" id="tasmiCfgKontakAdmin" oninput="ubahPengaturanTasmi('kontak', this.value)" placeholder="Contoh: Telp. 0812-xxxx-xxxx | www.mutqin.sch.id" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Koordinator Bidang Tahfidz</label>
-                            <input type="text" id="tasmiCfgKoordinatorAdmin" oninput="ubahPengaturanTasmi('koordinator', this.value)" placeholder="Nama koordinator" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+
+                        <!-- 2. LOGO KOP KIRI & KANAN -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">2️⃣ Logo Kop Surat (kiri &amp; kanan)</h4>
+                                <p class="text-xs text-slate-500">Unggah logo PNG/JPG (disarankan latar transparan, tinggi ±240px). Logo tersimpan bersama data dan dijamin muncul di pratinjau maupun PDF.</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="flex flex-col gap-1.5">
+                                    <label class="text-[10px] font-bold uppercase text-slate-500">Logo Kiri</label>
+                                    <img id="tasmiCfgLogoKiriAdmin" alt="Logo kiri" class="hidden h-16 w-auto mx-auto bg-slate-50 border border-slate-200 rounded-lg p-1 object-contain">
+                                    <span id="tasmiCfgLogoKiriKosongAdmin" class="text-[10px] text-slate-400 text-center border border-dashed border-slate-300 rounded-lg py-3">Belum ada logo</span>
+                                    <input type="file" accept="image/*" onchange="prosesLogoTasmi(this, 'logoKiri')" title="Unggah logo kiri" class="text-[10px] text-slate-500 bg-white border border-slate-300 rounded-lg">
+                                    <button onclick="hapusLogoTasmi('logoKiri')" class="text-[10px] font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg py-1">Hapus logo kiri</button>
+                                </div>
+                                <div class="flex flex-col gap-1.5">
+                                    <label class="text-[10px] font-bold uppercase text-slate-500">Logo Kanan</label>
+                                    <img id="tasmiCfgLogoKananAdmin" alt="Logo kanan" class="hidden h-16 w-auto mx-auto bg-slate-50 border border-slate-200 rounded-lg p-1 object-contain">
+                                    <span id="tasmiCfgLogoKananKosongAdmin" class="text-[10px] text-slate-400 text-center border border-dashed border-slate-300 rounded-lg py-3">Belum ada logo</span>
+                                    <input type="file" accept="image/*" onchange="prosesLogoTasmi(this, 'logoKanan')" title="Unggah logo kanan" class="text-[10px] text-slate-500 bg-white border border-slate-300 rounded-lg">
+                                    <button onclick="hapusLogoTasmi('logoKanan')" class="text-[10px] font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 rounded-lg py-1">Hapus logo kanan</button>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat Tanda Tangan</label>
-                            <input type="text" id="tasmiCfgTempatAdmin" oninput="ubahPengaturanTasmi('tempat', this.value)" placeholder="Contoh: Kotagajah" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+
+                        <!-- 3. PEJABAT & TANDA TANGAN -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">3️⃣ Pejabat &amp; Letak Tanda Tangan</h4>
+                                <p class="text-xs text-slate-500">Nama yang kosong dicetak titik-titik untuk diisi tangan. <strong>Letak tanda tangan</strong> mengatur posisi blok tanggal &amp; Koordinator Bidang Tahfidz pada surat.</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Koordinator Bidang Tahfidz</label>
+                                    <input type="text" id="tasmiCfgKoordinatorAdmin" oninput="ubahPengaturanTasmi('koordinator', this.value)" placeholder="Nama koordinator" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat Tanda Tangan</label>
+                                    <input type="text" id="tasmiCfgTempatAdmin" oninput="ubahPengaturanTasmi('tempat', this.value)" placeholder="Contoh: Kotagajah" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Letak Tanda Tangan (Tanggal &amp; Koordinator)</label>
+                                    <select id="tasmiCfgPosisiTtdAdmin" onchange="ubahPengaturanTasmi('posisiTtd', this.value)" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white font-semibold">
+                                        <option value="kanan">Kanan (bawaan)</option>
+                                        <option value="kiri">Kiri</option>
+                                        <option value="tengah">Tengah</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji 1</label>
+                                    <input type="text" id="tasmiCfgPenguji1Admin" oninput="ubahPengaturanTasmi('penguji1', this.value)" placeholder="Kosongkan = pakai kolom Penguji di kartu siswa" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji 2</label>
+                                    <input type="text" id="tasmiCfgPenguji2Admin" oninput="ubahPengaturanTasmi('penguji2', this.value)" placeholder="Nama penguji kedua" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji 3</label>
+                                    <input type="text" id="tasmiCfgPenguji3Admin" oninput="ubahPengaturanTasmi('penguji3', this.value)" placeholder="Nama penguji ketiga" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">KKM Kelulusan Tasmi' (0-100)</label>
+                                    <input type="number" min="0" max="100" id="tasmiCfgKkmAdmin" oninput="ubahPengaturanTasmi('kkm', this.value)" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white font-bold text-emerald-700">
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji 1</label>
-                            <input type="text" id="tasmiCfgPenguji1Admin" oninput="ubahPengaturanTasmi('penguji1', this.value)" placeholder="Kosongkan = pakai kolom Penguji di kartu siswa" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji 2</label>
-                            <input type="text" id="tasmiCfgPenguji2Admin" oninput="ubahPengaturanTasmi('penguji2', this.value)" placeholder="Nama penguji kedua" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Penguji 3</label>
-                            <input type="text" id="tasmiCfgPenguji3Admin" oninput="ubahPengaturanTasmi('penguji3', this.value)" placeholder="Nama penguji ketiga" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">KKM Kelulusan Tasmi' (0-100)</label>
-                            <input type="number" min="0" max="100" id="tasmiCfgKkmAdmin" oninput="ubahPengaturanTasmi('kkm', this.value)" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white font-bold text-emerald-700">
+
+                        <!-- 4. TEKS SURAT TASMI' -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">4️⃣ Teks Surat Tasmi' (bebas diubah)</h4>
+                                <p class="text-xs text-slate-500">Kosongkan untuk memakai teks bawaan. Tanda {lembaga}, {nilai}, {predikat}, {status}, {juz} diganti otomatis dengan data siswa. Nomor surat default otomatis sesuai kaidah (001/SK-TASMI/XI/2026) dan tetap bisa diubah per siswa lewat tombol ✏️ di kartu tasmi'.</p>
+                            </div>
+                            <div class="space-y-2">
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Judul Surat</label>
+                                    <input type="text" id="tasmiCfgJudulAdmin" oninput="ubahPengaturanTasmi('judulSurat', this.value)" placeholder="SURAT KETERANGAN HASIL TASMI' AL-QUR'AN" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Kalimat Pembuka</label>
+                                    <textarea id="tasmiCfgPembukaAdmin" rows="2" oninput="ubahPengaturanTasmi('kalimatPembuka', this.value)" placeholder="Yang bertanda tangan di bawah ini, Koordinator Bidang Tahfidz {lembaga}, menerangkan bahwa:" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Kalimat Sebelum Tabel Nilai</label>
+                                    <input type="text" id="tasmiCfgTabelAdmin" oninput="ubahPengaturanTasmi('kalimatTabel', this.value)" placeholder="Adapun hasil penilaian tasmi' siswa tersebut adalah sebagai berikut:" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Kalimat Kesimpulan</label>
+                                    <textarea id="tasmiCfgKesimpulanAdmin" rows="2" oninput="ubahPengaturanTasmi('kalimatKesimpulan', this.value)" placeholder="Berdasarkan hasil penilaian di atas dengan nilai akhir {nilai} (predikat {predikat}), siswa dinyatakan {status} pada {juz}." class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Kalimat Penutup</label>
+                                    <textarea id="tasmiCfgPenutupAdmin" rows="2" oninput="ubahPengaturanTasmi('kalimatPenutup', this.value)" placeholder="Demikian surat keterangan hasil tasmi' ini dibuat untuk dipergunakan sebagaimana mestinya." class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white"></textarea>
+                                </div>
+                                <button onclick="resetTeksSuratTasmi()" class="text-[11px] font-bold text-slate-600 hover:bg-slate-50 border border-slate-300 rounded-lg px-3 py-1.5">↺ Kembalikan Teks Bawaan</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1194,6 +1261,30 @@
     </main>
 
     <!-- MODAL EDIT DATA SISWA -->
+    <!-- MODAL PRATINJAU SEBELUM CETAK (umum: tasmi', laporan kelas 6, ujian kenaikan) — skala A4 responsif -->
+    <div id="modalPratinjauSurat" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm">
+        <div class="w-full h-full sm:p-6 flex items-stretch sm:items-center justify-center">
+            <div class="bg-white sm:rounded-2xl shadow-xl border border-slate-200 w-full sm:max-w-3xl flex flex-col overflow-hidden h-full sm:h-auto sm:max-h-[92vh]">
+                <div class="flex justify-between items-center border-b px-4 py-3 flex-shrink-0">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">👁️ <span id="judulPratinjauSurat">Pratinjau Surat</span></h3>
+                    <button onclick="tutupPratinjauSuratUmum()" title="Tutup pratinjau" class="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
+                </div>
+                <div id="areaPratinjauSurat" class="flex-1 overflow-auto bg-slate-200 p-3 sm:p-6">
+                    <div id="pembungkusPratinjauSurat" style="margin: 0 auto;">
+                        <div id="halamanPratinjauSurat" style="width: 733.7px; background: #fff; color: #000; font-family: 'Times New Roman', Times, serif; box-shadow: 0 2px 12px rgba(0,0,0,0.25); min-height: 1046px;"></div>
+                    </div>
+                </div>
+                <div class="border-t px-4 py-3 flex-shrink-0 flex flex-wrap items-center gap-2 bg-white">
+                    <span id="infoPratinjauSurat" class="text-[11px] text-slate-500 flex-1 min-w-[130px]"></span>
+                    <button id="btnCetakPratinjau" onclick="cetakPratinjauSuratUmum()" title="Cetak lewat dialog printer bawaan perangkat — hasil sama dengan pratinjau" class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm">🖨️ Cetak</button>
+                    <button id="btnUnduhPdfSurat" onclick="unduhPratinjauSuratUmum()" title="Unduh PDF ukuran kertas A4" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-sm shadow-sm">⬇️ Unduh PDF (A4)</button>
+                    <button id="btnBukaPdfSurat" onclick="bukaPdfSuratUmum()" title="Buka PDF di tab baru — untuk browser yang memblokir unduhan" class="hidden bg-white hover:bg-slate-50 border border-emerald-300 text-emerald-700 font-bold px-4 py-2 rounded-xl text-sm">📂 Buka PDF</button>
+                    <button onclick="tutupPratinjauSuratUmum()" class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-600 font-bold px-4 py-2 rounded-xl text-sm">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="modalEditSiswa" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4 modal-scroll">
             <div class="flex justify-between items-center border-b pb-3">
@@ -1401,7 +1492,7 @@
             "Al-Insan", "Al-Mursalat", "An-Naba'", "An-Nazi'at", "'Abasa",
             "At-Takwir", "Al-Infitar", "Al-Mutaffifin", "Al-Insyiqaq", "Al-Buruj",
             "At-Tariq", "Al-A'la", "Al-Ghasyiyah", "Al-Fajr", "Al-Balad",
-            "Asy-Syams", "Al-Lail", "Ad-Duha", "Asy-Syarh", "At-Tin",
+            "Asy-Syams", "Al-Lail", "Ad-Duha", "Al-Insyirah", "At-Tin",
             "Al-'Alaq", "Al-Qadr", "Al-Bayyinah", "Az-Zalzalah", "Al-'Adiyat",
             "Al-Qari'ah", "At-Takasur", "Al-'Asr", "Al-Humazah", "Al-Fil",
             "Quraisy", "Al-Ma'un", "Al-Kausar", "Al-Kafirun", "An-Nasr",
@@ -1575,12 +1666,14 @@
                 pengaturanKelompok = Object.assign({ mode: 'halaqah', jumlahGabungan: 3, metodeGabungan: 'acak', seedGabungan: 1 }, val.pengaturan_kelompok || {});
                 pengaturanKelompok.mode = 'halaqah'; // Fitur mode pengelompokan dihapus: selalu tampil per halaqah
                 passwordAdmin = val.password_admin || '@123456';
-                pengaturanTasmi = Object.assign({ lembaga: 'MUTQIN', alamat: '', koordinator: '', penguji1: '', penguji2: '', penguji3: '', tempat: 'Kotagajah', kkm: 75 }, val.pengaturan_tasmi || {});
+                // Gabungkan edit yang belum disimpan (buffer menu Surat & Kop) agar tidak tertimpa snapshot real-time
+                pengaturanTasmi = Object.assign({ lembaga: 'MUTQIN', alamat: '', koordinator: '', penguji1: '', penguji2: '', penguji3: '', tempat: 'Kotagajah', kkm: 75 }, val.pengaturan_tasmi || {}, pengaturanSuratBelumDisimpan);
                 dataKelas6 = Object.assign({ siswa: [], nilai: {}, tambahan: {}, konfig: { lembaga: 'MUTQIN', alamat: '', tempat: 'Kotagajah', koordinator: '', guruKelas: '' } }, val.kelas6 || {});
                 dataKelas6.siswa = dataKelas6.siswa || [];
                 dataKelas6.nilai = dataKelas6.nilai || {};
                 dataKelas6.tambahan = dataKelas6.tambahan || {};
-                dataKelas6.konfig = Object.assign({ lembaga: 'MUTQIN', alamat: '', tempat: 'Kotagajah', koordinator: '', guruKelas: '' }, dataKelas6.konfig || {});
+                dataKelas6.konfig = Object.assign({ lembaga: 'MUTQIN', alamat: '', tempat: 'Kotagajah', koordinator: '', guruKelas: '' }, dataKelas6.konfig || {}, konfigKelas6BelumDisimpan);
+                perbaruiStatusSimpanSurat();
             } else {
                 // Data awal otomatis agar aplikasi siap uji coba
                 dataHalaqah = ['Halaqah Abu Bakar', 'Halaqah Umar Bin Khattab'];
@@ -1884,8 +1977,8 @@
         // 6. PANEL GURU PEMBIMBING (FASE B)
         // =========================================================================
         function switchTabGuru(tab) {
-            ['panelGuruInput', 'panelGuruRiwayat', 'panelGuruSantri', 'panelGuruKelompok', 'panelGuruUjian', 'panelGuruTasmi', 'panelGuruKelas6', 'panelGuruPengumuman'].forEach(id => document.getElementById(id).classList.add('hidden'));
-            ['tabGuruBtnInput', 'tabGuruBtnRiwayat', 'tabGuruBtnSantri', 'tabGuruBtnKelompok', 'tabGuruBtnUjian', 'tabGuruBtnTasmi', 'tabGuruBtnKelas6', 'tabGuruBtnPengumuman'].forEach(id => {
+            ['panelGuruInput', 'panelGuruRiwayat', 'panelGuruSantri', 'panelGuruKelompok', 'panelGuruUjian', 'panelGuruTasmi', 'panelGuruKelas6', 'panelGuruPengumuman', 'panelGuruSurat'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['tabGuruBtnInput', 'tabGuruBtnRiwayat', 'tabGuruBtnSantri', 'tabGuruBtnKelompok', 'tabGuruBtnUjian', 'tabGuruBtnTasmi', 'tabGuruBtnKelas6', 'tabGuruBtnPengumuman', 'tabGuruBtnSurat'].forEach(id => {
                 document.getElementById(id).className = "px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition";
             });
             document.getElementById('panelGuru' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
@@ -1895,6 +1988,7 @@
             if (tab === 'tasmi') { renderPencarianTasmi('guru'); renderTasmi('guru'); renderKriteriaTasmi(); }
             if (tab === 'kelas6') renderKelas6('guru');
             if (tab === 'pengumuman') renderPengumumanGuru();
+            if (tab === 'surat') pindahkanMenuSurat('Guru');
         }
 
         function renderSemuaGuru() {
@@ -2012,6 +2106,27 @@
             switchTabGuru('riwayat');
         };
 
+        // Dropdown surah fleksibel: muncul DI BAWAH input, otomatis pindah KE ATAS bila ruang
+        // bawah sempit (input dekat tepi bawah layar) — menyesuaikan kondisi layar laptop/tab/HP.
+        function posisiDropdownFleksibel(inputEl, dropdown) {
+            const tinggiMenu = Math.min(dropdown.scrollHeight || 224, 224);
+            const rect = inputEl.getBoundingClientRect();
+            const ruangBawah = window.innerHeight - rect.bottom;
+            const ruangAtas = rect.top;
+            const diAtas = (ruangBawah < tinggiMenu + 12) && (ruangAtas > ruangBawah);
+            if (diAtas) {
+                dropdown.style.top = 'auto';
+                dropdown.style.bottom = '100%';
+                dropdown.style.marginTop = '0';
+                dropdown.style.marginBottom = '4px';
+            } else {
+                dropdown.style.top = '100%';
+                dropdown.style.bottom = 'auto';
+                dropdown.style.marginTop = '4px';
+                dropdown.style.marginBottom = '0';
+            }
+        }
+
         // ---- INPUT SETORAN: KETIK NAMA SURAT, MUNCUL DROPDOWN SURAT YANG SESUAI ----
         function tampilkanDropdownSurahSetoran(inputEl) {
             const dropdown = document.getElementById('dropdownSurahSetoran');
@@ -2032,6 +2147,7 @@
             `).join('');
 
             dropdown.classList.remove('hidden');
+            posisiDropdownFleksibel(inputEl, dropdown);
 
             // Sembunyikan dropdown saat klik di luar
             const closeDropdown = (e) => {
@@ -2228,8 +2344,8 @@
         // 8. PANEL ADMINISTRATOR (FASE A & D)
         // =========================================================================
         function switchTabAdmin(tab) {
-            ['panelAdminMonitoring', 'panelAdminHalaqah', 'panelAdminGuru', 'panelAdminSantri', 'panelAdminKelompok', 'panelAdminTasmi', 'panelAdminKelas6', 'panelAdminUjian', 'panelAdminPengumuman', 'panelAdminAkun'].forEach(id => document.getElementById(id).classList.add('hidden'));
-            ['tabAdminBtnMonitoring', 'tabAdminBtnHalaqah', 'tabAdminBtnGuru', 'tabAdminBtnSantri', 'tabAdminBtnKelompok', 'tabAdminBtnTasmi', 'tabAdminBtnKelas6', 'tabAdminBtnUjian', 'tabAdminBtnPengumuman', 'tabAdminBtnAkun'].forEach(id => {
+            ['panelAdminMonitoring', 'panelAdminHalaqah', 'panelAdminGuru', 'panelAdminSantri', 'panelAdminKelompok', 'panelAdminTasmi', 'panelAdminKelas6', 'panelAdminUjian', 'panelAdminPengumuman', 'panelAdminAkun', 'panelAdminSurat'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['tabAdminBtnMonitoring', 'tabAdminBtnHalaqah', 'tabAdminBtnGuru', 'tabAdminBtnSantri', 'tabAdminBtnKelompok', 'tabAdminBtnTasmi', 'tabAdminBtnKelas6', 'tabAdminBtnUjian', 'tabAdminBtnPengumuman', 'tabAdminBtnAkun', 'tabAdminBtnSurat'].forEach(id => {
                 document.getElementById(id).className = "px-4 py-2 rounded-xl font-medium text-slate-600 hover:bg-slate-50 text-xs sm:text-sm whitespace-nowrap transition";
             });
             document.getElementById('panelAdmin' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.remove('hidden');
@@ -2241,6 +2357,7 @@
             if (tab === 'ujian') renderArsipUjian('admin');
             if (tab === 'pengumuman') renderPengumumanAdmin();
             if (tab === 'akun') renderKapasitasDatabase();
+            if (tab === 'surat') pindahkanMenuSurat('Admin');
         }
 
         function renderSemuaAdmin() {
@@ -3268,19 +3385,30 @@
             document.getElementById('pdfKelompokContent').innerHTML = contentHtml;
 
             const element = document.getElementById('pdfKelompokContainer');
-            element.style.display = 'block';
+            // Konten ASLI (font & padding sama dengan container PDF) dipakai untuk pratinjau, cetak, dan PDF
+            const htmlAsli = '<div style="font-family: sans-serif; padding: 10px;">' + element.innerHTML + '</div>';
+            // Versi pratinjau: batas halaman ditandai garis putus-putus (pemisah nyata tetap page-break-after)
+            const htmlPratinjau = String(htmlAsli).split('page-break-after: always;').join('page-break-after: always; border-top: 2px dashed #64748b; margin-top: 18px;');
+            bukaPratinjauSuratUmum({
+                judul: 'Pratinjau Pembagian Kelompok Halaqah',
+                html: htmlPratinjau,
+                htmlCetak: htmlAsli,
+                orientasi: 'lanskap',
+                info: `Kertas A4 lanskap • ${halamanList.length} halaman • ${daftarKelompok.length} kelompok (${kartuDatar.length} kartu) • garis putus-putus = batas halaman.`,
+                unduh: () => jalankanPdfPembagianKelompok()
+            });
+        }
 
-            html2pdf().set({
+        function jalankanPdfPembagianKelompok() {
+            const element = document.getElementById('pdfKelompokContainer');
+            element.style.display = 'block';
+            element.style.width = LEBAR_KANVAS_LANSKAP + 'px'; // identik dengan lebar pratinjau & cetak (A4 lanskap)
+            return kirimPdfGenerik(element, {
                 margin: 6,
-                filename: `Pembagian_Kelompok_Tahfidz_MUTQIN.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
-                pagebreak: { mode: ['css', 'legacy'] }
-            }).from(element).save().then(() => {
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+            }, 'Pembagian_Kelompok_Tahfidz_MUTQIN.pdf').then(() => {
                 element.style.display = 'none';
-            }).catch(() => {
-                element.style.display = 'none';
+                element.style.width = '';
             });
         }
 
@@ -3783,6 +3911,7 @@
             `).join('');
 
             dropdown.classList.remove('hidden');
+            posisiDropdownFleksibel(inputEl, dropdown);
 
             // Sembunyikan dropdown saat klik di luar
             const closeDropdown = (e) => {
@@ -3990,7 +4119,7 @@
                 ? barisUjianKenaikan
                 : [{ nama: '', daftarSurat: buatDaftarSuratDefaultUjian(11), status: '' }];
 
-            gambarPdfUjian(rowsToPrint, { pengampu, level, tempatTanggal, penguji, tampilRata: opsiRataUjian === true });
+            gambarPdfUjian(rowsToPrint, { pengampu, level, tempatTanggal, penguji, tampilRata: opsiRataUjian === true }, { pratinjau: true });
         }
 
         function cetakArsipUjianPDF(id) {
@@ -4002,10 +4131,10 @@
                 tempatTanggal: lembar.tempatTanggal || lembar.tanggalSimpan || '',
                 penguji: lembar.penguji || '',
                 tampilRata: lembar.tampilRata === true
-            });
+            }, { pratinjau: true });
         }
 
-        function gambarPdfUjian(rowsToPrint, meta) {
+        function gambarPdfUjian(rowsToPrint, meta, opsi = {}) {
             const tampilRata = meta.tampilRata === true;
             document.getElementById('pdfUjianPengampuText').innerText = meta.pengampu || '';
             document.getElementById('pdfUjianLevelText').innerText = meta.level || '';
@@ -4073,20 +4202,31 @@
 
             const element = document.getElementById('pdfUjianContainer');
             element.style.display = 'block';
+            element.style.width = LEBAR_KANVAS_LANSKAP + 'px'; // identik dengan lebar pratinjau (A4 lanskap)
+
+            if (opsi && opsi.pratinjau) {
+                const htmlPratinjau = element.innerHTML;
+                element.style.display = 'none';
+                element.style.width = '';
+                const tinggiAmanLanskap = Math.floor(198 * LEBAR_KANVAS_LANSKAP / 285 * 0.96);
+                const jumlahHalaman = hitungHalamanPratinjau(htmlPratinjau, LEBAR_KANVAS_LANSKAP, tinggiAmanLanskap);
+                bukaPratinjauSuratUmum({
+                    judul: 'Pratinjau Lembar Penilaian Ujian Kenaikan',
+                    html: htmlPratinjau,
+                    orientasi: 'lanskap',
+                    info: `Kertas A4 lanskap • ${jumlahHalaman} halaman • ${jumlahSiswa} siswa • terbagi otomatis di ANTARA baris (baris tidak pernah terpotong).`,
+                    unduh: () => gambarPdfUjian(rowsToPrint, meta)
+                });
+                return;
+            }
 
             const namaFileLevel = (meta.level || 'Halaqah').replace(/[^a-zA-Z0-9]/g, '_');
-            html2pdf().set({
+            kirimPdfGenerik(element, {
                 margin: [6, 6, 6, 6],
-                filename: `Penilaian_Ujian_Kenaikan_${namaFileLevel}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
-                // Pindah halaman hanya di ANTARA baris tabel / blok tanda tangan — tidak pernah memotong isi baris
-                pagebreak: { mode: ['css', 'legacy'] }
-            }).from(element).save().then(() => {
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+            }, `Penilaian_Ujian_Kenaikan_${namaFileLevel}.pdf`).then(() => {
                 element.style.display = 'none';
-            }).catch(() => {
-                element.style.display = 'none';
+                element.style.width = '';
             });
         }
 
@@ -4505,6 +4645,47 @@
         }
 
         // ---- BERITA ACARA / BUKTI KELULUSAN TASMI' PER SISWA (PDF FORMAL) ----
+        // ====== BUFFER PENGATURAN SURAT: edit nyaman dulu (tidak tersimpan tiap ketikan),
+        // baru dipersist lewat tombol "💾 Simpan Perubahan" di menu Surat & Kop ======
+        let pengaturanSuratBelumDisimpan = {};
+        let konfigKelas6BelumDisimpan = {};
+
+        function tandaiPengaturanSuratBerubah() {
+            perbaruiStatusSimpanSurat();
+        }
+
+        function perbaruiStatusSimpanSurat() {
+            const el = document.getElementById('statusSimpanSurat');
+            const kotor = Object.keys(pengaturanSuratBelumDisimpan).length > 0 || Object.keys(konfigKelas6BelumDisimpan).length > 0;
+            if (!el) return;
+            el.textContent = kotor ? '● Ada perubahan belum disimpan' : '✅ Semua perubahan tersimpan';
+            el.className = kotor
+                ? 'text-[11px] font-bold px-3 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-300'
+                : 'text-[11px] font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+        }
+
+        function simpanPengaturanSurat() {
+            simpanKeFirebase();
+            pengaturanSuratBelumDisimpan = {};
+            konfigKelas6BelumDisimpan = {};
+            perbaruiStatusSimpanSurat();
+            window.mutqinToast('✅ Pengaturan surat & kop tersimpan ke database.');
+        }
+
+        // Menu "📄 Surat & Kop" satu instansi bersama — dipindahkan ke panel peran yang aktif
+        function pindahkanMenuSurat(peran) {
+            const root = document.getElementById('menuSuratRoot');
+            const wadah = document.getElementById('wadahMenuSurat' + peran);
+            if (root && wadah && root.parentElement !== wadah) wadah.appendChild(root);
+            isiPengaturanTasmiUi();
+            isiKonfigKelas6Ui(peran.toLowerCase());
+            perbaruiStatusSimpanSurat();
+        }
+
+        function pindahKeMenuSurat() {
+            if (currentUser && currentUser.role === 'admin') switchTabAdmin('surat'); else switchTabGuru('surat');
+        }
+
         function ubahPengaturanTasmi(field, nilai) {
             if (field === 'kkm') {
                 const angka = parseInt(nilai, 10);
@@ -4512,8 +4693,10 @@
             } else {
                 pengaturanTasmi[field] = String(nilai === undefined || nilai === null ? '' : nilai);
             }
-            // Simpan langsung agar tidak tertimpa snapshot lama dari listener real-time
-            simpanKeFirebase();
+            // Bufffer: belum tersimpan ke database sampai tombol "💾 Simpan Perubahan" ditekan.
+            // Disimpan sementara agar tidak tertimpa snapshot real-time yang datang di tengah edit.
+            pengaturanSuratBelumDisimpan[field] = pengaturanTasmi[field];
+            tandaiPengaturanSuratBerubah();
         }
 
         function isiPengaturanTasmiUi() {
@@ -4526,11 +4709,31 @@
                     ['tasmiCfgPenguji1' + suf, pengaturanTasmi.penguji1],
                     ['tasmiCfgPenguji2' + suf, pengaturanTasmi.penguji2],
                     ['tasmiCfgPenguji3' + suf, pengaturanTasmi.penguji3],
-                    ['tasmiCfgKkm' + suf, pengaturanTasmi.kkm]
+                    ['tasmiCfgKkm' + suf, pengaturanTasmi.kkm],
+                    ['tasmiCfgBidang' + suf, pengaturanTasmi.bidang],
+                    ['tasmiCfgKontak' + suf, pengaturanTasmi.kontak],
+                    ['tasmiCfgJudul' + suf, pengaturanTasmi.judulSurat],
+                    ['tasmiCfgPembuka' + suf, pengaturanTasmi.kalimatPembuka],
+                    ['tasmiCfgTabel' + suf, pengaturanTasmi.kalimatTabel],
+                    ['tasmiCfgKesimpulan' + suf, pengaturanTasmi.kalimatKesimpulan],
+                    ['tasmiCfgPenutup' + suf, pengaturanTasmi.kalimatPenutup]
                 ];
                 pasangan.forEach(([id, nilai]) => {
                     const el = document.getElementById(id);
                     if (el && document.activeElement !== el) el.value = nilai === undefined || nilai === null ? '' : nilai;
+                });
+                const posisiEl = document.getElementById('tasmiCfgPosisiTtd' + suf);
+                if (posisiEl) posisiEl.value = (pengaturanTasmi.posisiTtd || 'kanan');
+                // Pratinjau logo kop surat (kiri & kanan)
+                ['Kiri', 'Kanan'].forEach(sisi => {
+                    const img = document.getElementById('tasmiCfgLogo' + sisi + suf);
+                    const kosong = document.getElementById('tasmiCfgLogo' + sisi + 'Kosong' + suf);
+                    const src = pengaturanTasmi['logo' + sisi] || '';
+                    if (img) {
+                        img.src = src;
+                        img.classList.toggle('hidden', !src);
+                    }
+                    if (kosong) kosong.classList.toggle('hidden', !!src);
                 });
             });
         }
@@ -4558,10 +4761,113 @@
             window.mutqinToast(teks ? `✅ Nomor surat diubah menjadi: ${teks}` : '✅ Nomor surat dikembalikan ke otomatis.');
         }
 
-        function cetakBeritaAcaraTasmi(id) {
-            const item = dataTasmi.find(t => t.id === id);
-            if (!item) return alert('Data tasmi\' tidak ditemukan.');
+        // ====== TEKS SURAT KETERANGAN (bebas diubah admin, ada teks bawaan) ======
+        const TEKS_SURAT_TASMI_BAWAAN = {
+            judulSurat: "SURAT KETERANGAN HASIL TASMI' AL-QUR'AN",
+            kalimatPembuka: 'Yang bertanda tangan di bawah ini, Koordinator Bidang Tahfidz {lembaga}, menerangkan bahwa:',
+            kalimatTabel: "Adapun hasil penilaian tasmi' siswa tersebut adalah sebagai berikut:",
+            kalimatKesimpulan: 'Berdasarkan hasil penilaian di atas dengan nilai akhir {nilai} (predikat {predikat}), siswa dinyatakan {status} pada {juz}.',
+            kalimatPenutup: "Demikian surat keterangan hasil tasmi' ini dibuat untuk dipergunakan sebagaimana mestinya."
+        };
 
+        function teksSuratTasmi(kunci) {
+            const v = String((pengaturanTasmi || {})[kunci] || '').trim();
+            return v || TEKS_SURAT_TASMI_BAWAAN[kunci];
+        }
+
+        // Buang kata "Juz" di awal nilai (mis. "Juz 30" -> "30") agar kata tidak ganda
+        function bersihkanKataJuz(nilai) {
+            return String(nilai || '').trim().replace(/^juz\b\s*/i, '').trim();
+        }
+
+        function isiPlaceholderTasmi(teks, peta) {
+            return String(teks || '').replace(/\{(\w+)\}/g, (m, k) => {
+                if (peta[k] === undefined) return m;
+                let v = String(peta[k]);
+                // Cegah kata dobel: bila teks template sudah diakhiri kata "Juz" (mis. "pada Juz {juz}")
+                // dan nilai {juz} juga berawalan "Juz", buang salah satunya -> "pada Juz 30" bukan "Juz Juz 30".
+                if (k === 'juz') {
+                    const idx = String(teks || '').indexOf('{' + k + '}');
+                    const sebelum = idx >= 0 ? String(teks).slice(0, idx).replace(/\s+$/, '') : '';
+                    if (/\bjuz$/i.test(sebelum)) {
+                        v = v.replace(/(<[^>]*>)*\s*juz\b\s*/i, (m2, tag) => (tag || ''));
+                    }
+                }
+                return v;
+            });
+        }
+
+        function prosesLogoTasmi(input, kunci) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (!/^image\//.test(file.type)) return alert('File harus berupa gambar (PNG/JPG).');
+            const pembaca = new FileReader();
+            pembaca.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const batas = 240; // tinggi maksimum px agar tersimpan ringan namun tetap tajam
+                    const skala = Math.min(1, batas / Math.max(img.height, 1));
+                    const kanvas = document.createElement('canvas');
+                    kanvas.width = Math.max(1, Math.round(img.width * skala));
+                    kanvas.height = Math.max(1, Math.round(img.height * skala));
+                    kanvas.getContext('2d').drawImage(img, 0, 0, kanvas.width, kanvas.height);
+                    pengaturanTasmi[kunci] = kanvas.toDataURL('image/png');
+                    pengaturanSuratBelumDisimpan[kunci] = pengaturanTasmi[kunci];
+                    input.value = '';
+                    isiPengaturanTasmiUi();
+                    window.mutqinToast('✅ Logo kop surat diperbarui — jangan lupa tekan "💾 Simpan Perubahan".');
+                };
+                img.onerror = () => alert('Gambar gagal dibaca. Coba file PNG/JPG lain.');
+                img.src = e.target.result;
+            };
+            pembaca.readAsDataURL(file);
+        }
+
+        function hapusLogoTasmi(kunci) {
+            delete pengaturanTasmi[kunci];
+            pengaturanSuratBelumDisimpan[kunci] = undefined;
+            isiPengaturanTasmiUi();
+            window.mutqinToast('🗑️ Logo kop surat dihapus — jangan lupa tekan "💾 Simpan Perubahan".');
+        }
+
+        function resetTeksSuratTasmi() {
+            Object.keys(TEKS_SURAT_TASMI_BAWAAN).forEach(k => {
+                delete pengaturanTasmi[k];
+                pengaturanSuratBelumDisimpan[k] = undefined;
+            });
+            isiPengaturanTasmiUi();
+            window.mutqinToast('↺ Teks surat dikembalikan ke bawaan — jangan lupa tekan "💾 Simpan Perubahan".');
+        }
+
+        // (Pengaturan surat kini berupa markup statik di menu "📄 Surat & Kop" — satu instansi dipindah antar panel peran)
+
+        // ====== KOP SURAT (logo kiri & kanan + baris teks tengah) ======
+        function htmlKopSuratTasmi(cfg) {
+            const barisKop = [
+                { teks: (cfg.lembaga || 'MUTQIN').trim(), utama: true },
+                { teks: (cfg.bidang || '').trim(), utama: false },
+                { teks: (cfg.alamat || '').trim(), utama: false },
+                { teks: (cfg.kontak || '').trim(), utama: false }
+            ].filter(b => b.teks);
+            const tengah = barisKop.map(b => `
+                <p style="margin: 0; font-size: ${b.utama ? '15pt' : '9.5pt'}; font-weight: ${b.utama ? 'bold' : 'normal'}; text-transform: ${b.utama ? 'uppercase' : 'none'}; letter-spacing: ${b.utama ? '1px' : 'normal'}; line-height: 1.3;">${escapeHtmlMutqin(b.teks)}</p>
+            `).join('');
+            const logo = (src) => src
+                ? `<div style="width: 122px; text-align: center; flex-shrink: 0;"><img src="${src}" alt="Logo" style="max-height: 86px; max-width: 116px; object-fit: contain;"></div>`
+                : `<div style="width: 122px; flex-shrink: 0;"></div>`;
+            return `
+                <div style="width: 100%; display: flex; align-items: center;">
+                    ${logo(cfg.logoKiri)}
+                    <div style="flex: 1; text-align: center;">${tengah}</div>
+                    ${logo(cfg.logoKanan)}
+                </div>
+                <div style="border-top: 3px solid #000; margin-top: 5px;"></div>
+                <div style="border-top: 1px solid #000; margin-top: 1.5px; margin-bottom: 12px;"></div>
+            `;
+        }
+
+        // ====== SURAT KETERANGAN HASIL TASMI' (satu sumber untuk pratinjau & PDF, kertas A4 potret) ======
+        function bangunHtmlSuratTasmi(item) {
             const cfg = pengaturanTasmi || {};
             const kkm = Number(cfg.kkm) || 75;
             const nilaiAkhir = hitungNilaiTasmi(item);
@@ -4585,10 +4891,10 @@
                 const pv = ada ? dapatkanPredikat(Number(v)) : null;
                 return `
                     <tr style="page-break-inside: avoid; break-inside: avoid;">
-                        <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">${i + 1}</td>
-                        <td style="border: 1px solid #000; padding: 5px 8px;">${escapeHtmlMutqin(a.label)}</td>
-                        <td style="border: 1px solid #000; padding: 5px 8px; text-align: center; font-weight: bold;">${ada ? escapeHtmlMutqin(v) : '-'}</td>
-                        <td style="border: 1px solid #000; padding: 5px 8px; text-align: center;">${pv ? pv.latin : '-'}</td>
+                        <td style="border: 1px solid #000; padding: 4px 7px; text-align: center;">${i + 1}</td>
+                        <td style="border: 1px solid #000; padding: 4px 7px;">${escapeHtmlMutqin(a.label)}</td>
+                        <td style="border: 1px solid #000; padding: 4px 7px; text-align: center; font-weight: bold;">${ada ? escapeHtmlMutqin(v) : '-'}</td>
+                        <td style="border: 1px solid #000; padding: 4px 7px; text-align: center;">${pv ? pv.latin : '-'}</td>
                     </tr>
                 `;
             }).join('');
@@ -4608,112 +4914,318 @@
                 </div>
             `).join('');
 
-            document.getElementById('isiBeritaTasmiPdf').innerHTML = `
-                <div style="text-align: center;">
-                    <h2 style="font-size: 15pt; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 1px;">${escapeHtmlMutqin(namaLembaga)}</h2>
-                    ${cfg.alamat ? `<p style="font-size: 9.5pt; margin: 2px 0 0 0;">${escapeHtmlMutqin(cfg.alamat)}</p>` : ''}
-                </div>
-                <div style="border-top: 3px solid #000; margin-top: 5px;"></div>
-                <div style="border-top: 1px solid #000; margin-top: 1.5px; margin-bottom: 12px;"></div>
+            const petaKesimpulan = {
+                nilai: `<strong>${nilaiAkhir !== null ? nilaiAkhir : '-'}</strong>`,
+                predikat: `<strong>${pred ? pred.latin : '-'}</strong>`,
+                status: `<strong style="text-transform: uppercase;">${lulus ? "LULUS TASMI'" : "BELUM LULUS TASMI'"}</strong>`,
+                juz: nilaiAkhir !== null ? `<strong>Juz ${escapeHtmlMutqin(bersihkanKataJuz(item.juz) || '-')}</strong>` : '(menunggu kelengkapan nilai aspek)'
+            };
+            const posisiTtd = (cfg.posisiTtd || 'kanan');
 
-                <div style="text-align: center; margin-bottom: 10px;">
-                    <h3 style="font-size: 12.5pt; font-weight: bold; margin: 0; text-decoration: underline;">SURAT KETERANGAN HASIL TASMI' AL-QUR'AN</h3>
-                    <p style="font-size: 10pt; margin: 3px 0 0 0;">Nomor: ${escapeHtmlMutqin(nomorSurat)}</p>
-                </div>
+            return `
+                <div style="padding: 0 16px;">
+                    ${htmlKopSuratTasmi(cfg)}
 
-                <p style="font-size: 10.5pt; margin: 0 0 8px 0; text-align: justify; line-height: 1.45;">Yang bertanda tangan di bawah ini, Koordinator Bidang Tahfidz ${escapeHtmlMutqin(namaLembaga)}, menerangkan bahwa:</p>
-
-                <table style="width: 92%; margin: 0 auto 10px auto; border-collapse: collapse; font-size: 10.5pt;">
-                    ${identitas.map(([label, nilai]) => `
-                        <tr>
-                            <td style="padding: 2px 6px; width: 34%;">${label}</td>
-                            <td style="padding: 2px 6px; width: 3%;">:</td>
-                            <td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(nilai)}</td>
-                        </tr>
-                    `).join('')}
-                </table>
-
-                <p style="font-size: 10.5pt; margin: 0 0 7px 0;">Adapun hasil penilaian tasmi' siswa tersebut adalah sebagai berikut:</p>
-                <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-bottom: 9px;">
-                    <thead>
-                        <tr style="background-color: #f1f5f9;">
-                            <th style="border: 1px solid #000; padding: 4px 7px; width: 28px; text-align: center;">No</th>
-                            <th style="border: 1px solid #000; padding: 4px 7px; text-align: left;">Aspek Penilaian</th>
-                            <th style="border: 1px solid #000; padding: 4px 7px; width: 64px; text-align: center;">Nilai</th>
-                            <th style="border: 1px solid #000; padding: 4px 7px; width: 84px; text-align: center;">Predikat</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${barisAspek}
-                        <tr style="background-color: #f8fafc;">
-                            <td colspan="2" style="border: 1px solid #000; padding: 4px 7px; text-align: right; font-weight: bold;">Nilai Akhir (rata-rata)</td>
-                            <td style="border: 1px solid #000; padding: 4px 7px; text-align: center; font-weight: bold;">${nilaiAkhir !== null ? nilaiAkhir : '-'}</td>
-                            <td style="border: 1px solid #000; padding: 4px 7px; text-align: center; font-weight: bold;">${pred ? pred.latin : '-'}</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <p style="font-size: 10.5pt; margin: 3px 0 0 0; text-align: justify; line-height: 1.45;">
-                    Berdasarkan hasil penilaian di atas${nilaiAkhir !== null ? ` dengan nilai akhir <strong>${nilaiAkhir}</strong> (predikat <strong>${pred.latin}</strong>)` : ''}, siswa dinyatakan
-                    <strong style="text-transform: uppercase;">${lulus ? 'LULUS TASMI\'' : 'BELUM LULUS TASMI\''}</strong>
-                    ${nilaiAkhir !== null ? ` pada <strong>Juz ${escapeHtmlMutqin(item.juz || '-')}</strong>` : '(menunggu kelengkapan nilai aspek)'}.
-                </p>
-                ${item.catatan ? `<p style="font-size: 9.5pt; margin: 5px 0 0 0; line-height: 1.4;"><em>Catatan penguji: ${escapeHtmlMutqin(item.catatan)}</em></p>` : ''}
-                <p style="font-size: 10pt; margin: 6px 0 0 0; text-align: justify; line-height: 1.45;">Demikian surat keterangan hasil tasmi' ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
-
-                <!-- Blok tanda tangan: utuh (koordinator kanan, lalu baris 3 penguji) — jika ruang
-                     halaman tidak cukup, seluruh blok diturunkan utuh ke halaman berikutnya. -->
-                <div id="blokTtdTasmi" style="margin-top: 10px;">
-                    <div style="width: 100%; display: flex; justify-content: flex-end;">
-                        <div style="width: 42%; text-align: center;">
-                            <p style="margin: 0;">${escapeHtmlMutqin(cfg.tempat || 'Kotagajah')}, ${tanggalSurat}</p>
-                            <p style="margin: 0;">Koordinator Bidang Tahfidz,</p>
-                            <p style="margin: 40px 0 0 0; font-weight: bold; text-decoration: underline;">${cfg.koordinator ? escapeHtmlMutqin(cfg.koordinator) : '( ........................................ )'}</p>
-                        </div>
+                    <div style="text-align: center; margin-bottom: 10px;">
+                        <h3 style="font-size: 12.5pt; font-weight: bold; margin: 0; text-decoration: underline;">${escapeHtmlMutqin(teksSuratTasmi('judulSurat'))}</h3>
+                        <p style="font-size: 10pt; margin: 3px 0 0 0;">Nomor: ${escapeHtmlMutqin(nomorSurat)}</p>
                     </div>
-                    <div style="width: 100%; display: flex; justify-content: space-between; margin-top: 14px;">
-                        ${ttdPenguji}
+
+                    <p style="font-size: 10.5pt; margin: 0 0 8px 0; text-align: justify; line-height: 1.45;">${isiPlaceholderTasmi(escapeHtmlMutqin(teksSuratTasmi('kalimatPembuka')), { lembaga: escapeHtmlMutqin(namaLembaga) })}</p>
+
+                    <table style="width: 92%; margin: 0 auto 10px auto; border-collapse: collapse; font-size: 10.5pt;">
+                        ${identitas.map(([label, nilai]) => `
+                            <tr>
+                                <td style="padding: 2px 6px; width: 34%;">${label}</td>
+                                <td style="padding: 2px 6px; width: 3%;">:</td>
+                                <td style="padding: 2px 6px; font-weight: bold;">${escapeHtmlMutqin(nilai)}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+
+                    <p style="font-size: 10.5pt; margin: 0 0 7px 0;">${escapeHtmlMutqin(teksSuratTasmi('kalimatTabel'))}</p>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 10.5pt; margin-bottom: 9px;">
+                        <thead>
+                            <tr style="background-color: #f1f5f9;">
+                                <th style="border: 1px solid #000; padding: 4px 7px; width: 28px; text-align: center;">No</th>
+                                <th style="border: 1px solid #000; padding: 4px 7px; text-align: left;">Aspek Penilaian</th>
+                                <th style="border: 1px solid #000; padding: 4px 7px; width: 64px; text-align: center;">Nilai</th>
+                                <th style="border: 1px solid #000; padding: 4px 7px; width: 84px; text-align: center;">Predikat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${barisAspek}
+                            <tr style="background-color: #f8fafc;">
+                                <td colspan="2" style="border: 1px solid #000; padding: 4px 7px; text-align: right; font-weight: bold;">Nilai Akhir (rata-rata)</td>
+                                <td style="border: 1px solid #000; padding: 4px 7px; text-align: center; font-weight: bold;">${nilaiAkhir !== null ? nilaiAkhir : '-'}</td>
+                                <td style="border: 1px solid #000; padding: 4px 7px; text-align: center; font-weight: bold;">${pred ? pred.latin : '-'}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p style="font-size: 10.5pt; margin: 3px 0 0 0; text-align: justify; line-height: 1.45;">${isiPlaceholderTasmi(escapeHtmlMutqin(teksSuratTasmi('kalimatKesimpulan')), petaKesimpulan)}</p>
+                    ${item.catatan ? `<p style="font-size: 9.5pt; margin: 5px 0 0 0; line-height: 1.4;"><em>Catatan penguji: ${escapeHtmlMutqin(item.catatan)}</em></p>` : ''}
+                    <p style="font-size: 10pt; margin: 6px 0 0 0; text-align: justify; line-height: 1.45;">${escapeHtmlMutqin(teksSuratTasmi('kalimatPenutup'))}</p>
+
+                    <!-- Blok tanda tangan: baris 3 penguji di atas, tanda tangan Koordinator (dengan
+                         tanggal) PALING BAWAH — posisi kanan/kiri/tengah mengikuti pengaturan surat.
+                         Jika ruang halaman tidak cukup, seluruh blok diturunkan utuh ke halaman berikutnya. -->
+                    <div id="blokTtdTasmi" style="margin-top: 10px;">
+                        <div style="width: 100%; display: flex; justify-content: space-between;">
+                            ${ttdPenguji}
+                        </div>
+                        <div style="width: 100%; display: flex; justify-content: ${posisiTtd === 'kiri' ? 'flex-start' : posisiTtd === 'tengah' ? 'center' : 'flex-end'}; margin-top: 14px;">
+                            <div style="width: 42%; text-align: center;">
+                                <p style="margin: 0;">${escapeHtmlMutqin(cfg.tempat || 'Kotagajah')}, ${tanggalSurat}</p>
+                                <p style="margin: 0;">Koordinator Bidang Tahfidz,</p>
+                                <p style="margin: 40px 0 0 0; font-weight: bold; text-decoration: underline;">${cfg.koordinator ? escapeHtmlMutqin(cfg.koordinator) : '( ........................................ )'}</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             `;
+        }
 
-            const element = document.getElementById('pdfBeritaTasmiContainer');
-            element.style.display = 'block';
-            element.style.padding = '0 14px';
+        // ====== PRATINJAU SEBELUM CETAK (umum: tasmi', laporan kelas 6, ujian kenaikan) ======
+        // Pratinjau = halaman A4 asli selebar kanvas efektif html2pdf, diskala mengikuti layar;
+        // unduhan PDF memakai konten yang SAMA PERSIS sehingga hasil cetak identik dengan pratinjau.
+        const LEBAR_KANVAS_POTRET = 733.7;   // 194mm lebar pakai A4 potret @96dpi
+        const LEBAR_KANVAS_LANSKAP = 1077.2; // 285mm lebar pakai A4 lanskap @96dpi
+        let pratinjauUnduhAktif = null;
+        let urlPdfSuratAktif = null;
+        let pratinjauHtmlCetakAktif = null;   // konten ASLI untuk tombol cetak (tanpa penanda visual)
+        let pratinjauOrientasiAktif = 'potret';
 
-            // Pemisah halaman eksplisit yang terukur saat runtime. html2pdf merapikan lebar elemen ke
-            // lebar pakai halaman A4 (194mm ≈ 733.7px @96dpi) sebelum merender, sehingga tinggi konten
-            // HARUS diukur pada lebar yang sama. Bila tinggi keseluruhan surat melebihi ruang teraman
-            // satu halaman (277mm), blok tanda tangan diturunkan UTUH ke halaman berikutnya
-            // (mekanisme html2pdf__page-break yang selalu dihormati, tidak bergantung pada CSS avoid).
-            const isiPdf = document.getElementById('isiBeritaTasmiPdf');
-            const LEBAR_KANVAS_PX = 733.7; // 194mm pada 96dpi — lebar efektif kanvas html2pdf
-            element.style.width = LEBAR_KANVAS_PX + 'px';
-            const tinggiIsi = isiPdf.scrollHeight;
-            const tinggiAman = Math.floor(277 * LEBAR_KANVAS_PX / 194 * 0.96); // ≈ 1004px ruang teraman
-            if (tinggiIsi > tinggiAman) {
-                const blokTtd = document.getElementById('blokTtdTasmi');
-                if (blokTtd) blokTtd.insertAdjacentHTML('beforebegin', '<div class="html2pdf__page-break"></div>');
+        // Penanda batas halaman khusus PRATINJAU: pada PDF, class html2pdf__page-break adalah
+        // pemisah halaman nyata tanpa tinggi, sehingga isi di antara penanda = isi tiap halaman PDF.
+        function tandaiBatasHalamanPratinjau(html) {
+            const penanda = [
+                '<div style="border-top: 2px dashed #64748b; margin: 22px 0 26px 0; position: relative; overflow: visible;">',
+                '<span style="position: absolute; right: 0; top: -10px; background: #f1f5f9; color: #475569; font-size: 9px; padding: 1px 8px; border-radius: 8px; border: 1px solid #cbd5e1;">batas halaman PDF</span>',
+                '</div>'
+            ].join('');
+            return String(html).split('<div class="html2pdf__page-break"></div>').join(penanda);
+        }
+
+        // Hitung jumlah halaman PDF secara NYATA: tiap segmen di antara pemisah halaman eksplisit
+        // diukur tingginya pada lebar kanvas yang sama; segmen yang melebihi ruang satu halaman
+        // dipecah otomatis html2pdf hanya di ANTARA baris (baris tak pernah terpotong).
+        function hitungHalamanPratinjau(html, lebarPx, tinggiAmanPx) {
+            const wadah = document.createElement('div');
+            wadah.style.cssText = 'position:absolute; left:-9999px; top:0; width:' + lebarPx + 'px; background:#fff; color:#000; font-family:"Times New Roman", Times, serif;';
+            document.body.appendChild(wadah);
+            const segmen = String(html).split('<div class="html2pdf__page-break"></div>');
+            let halaman = 0;
+            segmen.forEach(seg => {
+                wadah.innerHTML = seg;
+                halaman += Math.max(1, Math.ceil(wadah.scrollHeight / tinggiAmanPx));
+            });
+            document.body.removeChild(wadah);
+            return halaman;
+        }
+
+        function bukaPratinjauSuratUmum(opsi) {
+            const { judul, html, orientasi = 'potret', info = '', unduh, htmlCetak = '', tandaiHalaman = false } = opsi;
+            pratinjauUnduhAktif = typeof unduh === 'function' ? unduh : null;
+            urlPdfSuratAktif = null;
+            pratinjauHtmlCetakAktif = String(htmlCetak || html || '');
+            pratinjauOrientasiAktif = orientasi;
+            const lebar = orientasi === 'lanskap' ? LEBAR_KANVAS_LANSKAP : LEBAR_KANVAS_POTRET;
+            document.getElementById('judulPratinjauSurat').textContent = judul || 'Pratinjau Surat';
+            const tombolBuka = document.getElementById('btnBukaPdfSurat');
+            if (tombolBuka) tombolBuka.classList.add('hidden');
+            const hal = document.getElementById('halamanPratinjauSurat');
+            hal.style.width = lebar + 'px';
+            hal.style.minHeight = orientasi === 'lanskap' ? '748px' : '1046px';
+            hal.style.transform = 'none';
+            hal.innerHTML = tandaiHalaman ? tandaiBatasHalamanPratinjau(html) : html;
+            // Tinggi konten SEBENARNYA (min-height halaman kosmetik tidak boleh ikut terukur)
+            const minHeightLama = hal.style.minHeight;
+            hal.style.minHeight = '0';
+            const tinggiIsi = hal.scrollHeight;
+            hal.style.minHeight = minHeightLama;
+            document.getElementById('infoPratinjauSurat').textContent = typeof info === 'function' ? info(tinggiIsi) : info;
+            document.getElementById('modalPratinjauSurat').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => skalaPratinjauSuratUmum(lebar));
+        }
+
+        function skalaPratinjauSuratUmum(lebarHalaman) {
+            const modal = document.getElementById('modalPratinjauSurat');
+            const area = document.getElementById('areaPratinjauSurat');
+            const wrap = document.getElementById('pembungkusPratinjauSurat');
+            const hal = document.getElementById('halamanPratinjauSurat');
+            if (!modal || modal.classList.contains('hidden') || !hal || !hal.innerHTML) return;
+            const lebar = lebarHalaman || parseFloat(hal.style.width) || LEBAR_KANVAS_POTRET;
+            const s = Math.min(1, Math.max(0.2, (area.clientWidth - 24) / lebar));
+            hal.style.transform = 'scale(' + s + ')';
+            hal.style.transformOrigin = 'top left';
+            wrap.style.width = Math.ceil(lebar * s) + 'px';
+            wrap.style.height = Math.ceil(hal.scrollHeight * s) + 'px';
+        }
+        window.addEventListener('resize', () => skalaPratinjauSuratUmum());
+
+        function tutupPratinjauSuratUmum() {
+            document.getElementById('modalPratinjauSurat').classList.add('hidden');
+            document.body.style.overflow = '';
+            pratinjauUnduhAktif = null;
+        }
+
+        function unduhPratinjauSuratUmum() {
+            if (pratinjauUnduhAktif) pratinjauUnduhAktif();
+        }
+
+        function bukaPdfSuratUmum() {
+            if (!urlPdfSuratAktif) return;
+            const jendela = window.open(urlPdfSuratAktif, '_blank');
+            if (!jendela) {
+                window.location.href = urlPdfSuratAktif;
+            } else {
+                window.mutqinToast('📄 PDF dibuka di tab baru — gunakan menu simpan/unduh penampil untuk menyimpannya.');
             }
+        }
 
-            window.mutqinToast('⏳ Membuat PDF Surat Keterangan Hasil Tasmi\' — mohon tunggu, unduhan akan dimulai otomatis.');
-            html2pdf().set({
-                margin: [10, 8, 10, 8],
-                filename: `Surat_Keterangan_Hasil_Tasmi_${(item.santriNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+        // Cetak lewat dialog printer BAWAAN PERANGKAT: konten, lebar kertas, dan pemenggalan halaman
+        // dijamin sama dengan pratinjau (margin & orientasi A4 identik dengan pengaturan PDF html2pdf).
+        function cetakPratinjauSuratUmum() {
+            if (!pratinjauHtmlCetakAktif) return;
+            const lanskap = pratinjauOrientasiAktif === 'lanskap';
+            const lebar = lanskap ? LEBAR_KANVAS_LANSKAP : LEBAR_KANVAS_POTRET;
+            const marginTegak = lanskap ? 6 : 10; // mm — sama dengan margin html2pdf tiap surat
+            const marginDatar = lanskap ? 6 : 8;
+            const htmlDokumen = [
+                '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Cetak Pratinjau</title><style>',
+                `@page { size: A4 ${lanskap ? 'landscape' : 'portrait'}; margin: ${marginTegak}mm ${marginDatar}mm; }`,
+                'html, body { margin: 0; padding: 0; background: #fff; }',
+                `body { width: ${lebar}px; font-family: 'Times New Roman', Times, serif; color: #000; }`,
+                '.html2pdf__page-break { page-break-after: always; break-after: page; height: 0; }',
+                'tr { page-break-inside: avoid; break-inside: avoid; }',
+                '#blokTtdTasmi { page-break-inside: avoid; break-inside: avoid; }',
+                '</style></head><' + 'body>' + pratinjauHtmlCetakAktif + '</' + 'body></' + 'html>'
+            ].join('');
+            const jalankanDialogCetak = (jendela, doc) => {
+                const tungguGambar = (coba) => {
+                    const belumSelesai = Array.from((doc && doc.images) || []).some(im => !im.complete);
+                    if (belumSelesai && coba < 30) { setTimeout(() => tungguGambar(coba + 1), 100); return; }
+                    jendela.focus();
+                    jendela.print();
+                };
+                tungguGambar(0);
+            };
+            const perangkatApple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const perambanSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+            if (perangkatApple || perambanSafari) {
+                // Safari/iOS: cetak lewat tab baru (iframe tersembunyi tidak didukung)
+                const jendela = window.open('', '_blank');
+                if (!jendela) {
+                    window.mutqinToast('⚠️ Izinkan pop-up untuk mencetak, atau gunakan tombol Unduh PDF.');
+                    return;
+                }
+                jendela.document.open(); jendela.document.write(htmlDokumen); jendela.document.close();
+                window.mutqinToast('🖨️ Menyiapkan cetak — pilih printer pada dialog/tab yang terbuka.');
+                setTimeout(() => jalankanDialogCetak(jendela, jendela.document), 400);
+                return;
+            }
+            // Laptop / Android / Chrome / Firefox: iframe tersembunyi -> dialog printer bawaan perangkat
+            const iframe = document.createElement('iframe');
+            iframe.setAttribute('aria-hidden', 'true');
+            iframe.style.cssText = 'position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0;';
+            document.body.appendChild(iframe);
+            const doc = iframe.contentWindow.document;
+            doc.open(); doc.write(htmlDokumen); doc.close();
+            window.mutqinToast('🖨️ Membuka dialog printer bawaan perangkat…');
+            setTimeout(() => {
+                jalankanDialogCetak(iframe.contentWindow, doc);
+                setTimeout(() => { if (iframe.parentElement) iframe.parentElement.removeChild(iframe); }, 60000);
+            }, 400);
+        }
+
+        // Pengirim PDF umum: html2pdf -> bloburl -> coba unduh langsung + tombol "📂 Buka PDF" (cadangan HP)
+        function kirimPdfGenerik(element, opsiTambahan, namaFile) {
+            const tombolUnduh = document.getElementById('btnUnduhPdfSurat');
+            if (tombolUnduh) tombolUnduh.disabled = true;
+            window.mutqinToast('⏳ Membuat PDF ' + namaFile.replace(/\.pdf$/i, '') + ' — mohon tunggu sebentar.');
+            return html2pdf().set(Object.assign({
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: { scale: 2 },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
                 pagebreak: { mode: ['css', 'legacy'] }
-            }).from(element).save().then(() => {
-                element.style.display = 'none';
-                element.style.padding = '0';
-                element.style.width = '';
+            }, opsiTambahan, { filename: namaFile })).from(element).toPdf().get('pdf').then((pdf) => {
+                const url = String(pdf.output('bloburl'));
+                urlPdfSuratAktif = url;
+                const tombolBuka = document.getElementById('btnBukaPdfSurat');
+                if (tombolBuka) tombolBuka.classList.remove('hidden');
+                try {
+                    const tautan = document.createElement('a');
+                    tautan.href = url;
+                    tautan.download = namaFile;
+                    document.body.appendChild(tautan);
+                    tautan.click();
+                    tautan.remove();
+                } catch (e) { /* unduhan langsung gagal — tombol "📂 Buka PDF" tetap tersedia */ }
+                window.mutqinToast('✅ PDF siap. Bila unduhan tidak muncul di HP, tekan tombol "📂 Buka PDF" lalu simpan dari penampil.');
             }).catch(() => {
-                element.style.display = 'none';
-                element.style.padding = '0';
-                element.style.width = '';
+                window.mutqinToast('⚠️ Gagal membuat PDF. Coba lagi, atau gunakan browser Chrome/Firefox terbaru.');
+            }).then(() => {
+                if (tombolUnduh) tombolUnduh.disabled = false;
             });
         }
+
+        // ====== Pratinjau Surat Keterangan Hasil Tasmi' ======
+        let idPratinjauTasmiAktif = null;
+
+        function bukaPratinjauTasmi(id) {
+            const item = dataTasmi.find(t => t.id === id);
+            if (!item) return alert('Data tasmi\' tidak ditemukan.');
+            idPratinjauTasmiAktif = id;
+            bukaPratinjauSuratUmum({
+                judul: "Pratinjau Surat Keterangan Hasil Tasmi'",
+                html: bangunHtmlSuratTasmi(item),
+                orientasi: 'potret',
+                info: (tinggiIsi) => {
+                    const tinggiAman = Math.floor(277 * LEBAR_KANVAS_POTRET / 194 * 0.96);
+                    return tinggiIsi <= tinggiAman
+                        ? 'Kertas A4 potret • muat 1 halaman • semua tanda tangan utuh.'
+                        : "Kertas A4 potret • 2 halaman • blok tanda tangan turun utuh ke halaman ke-2.";
+                },
+                unduh: () => unduhPdfTasmi()
+            });
+        }
+
+        function unduhPdfTasmi() {
+            const item = dataTasmi.find(t => t.id === idPratinjauTasmiAktif);
+            if (!item) return alert('Data tasmi\' tidak ditemukan.');
+            const element = document.getElementById('pdfBeritaTasmiContainer');
+            const isiPdf = document.getElementById('isiBeritaTasmiPdf');
+            // Konten pratinjau dan PDF identik: sama-sama selebar kanvas efektif html2pdf (A4)
+            isiPdf.innerHTML = document.getElementById('halamanPratinjauSurat').innerHTML;
+            element.style.display = 'block';
+            element.style.width = LEBAR_KANVAS_POTRET + 'px';
+            element.style.padding = '0';
+            // Pemisah halaman terukur: bila isi melebihi ruang teraman satu halaman A4 (277mm),
+            // blok tanda tangan diturunkan UTUH ke halaman berikutnya (tidak pernah terpotong).
+            const tinggiIsi = isiPdf.scrollHeight;
+            const tinggiAman = Math.floor(277 * LEBAR_KANVAS_POTRET / 194 * 0.96);
+            if (tinggiIsi > tinggiAman) {
+                const blokTtd = document.getElementById('blokTtdTasmi');
+                if (blokTtd) blokTtd.insertAdjacentHTML('beforebegin', '<div class="html2pdf__page-break"></div>');
+            }
+            return kirimPdfGenerik(element, {
+                margin: [10, 8, 10, 8],
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }, `Surat_Keterangan_Hasil_Tasmi_${(item.santriNama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_')}.pdf`).then(() => {
+                element.style.display = 'none';
+                element.style.width = '';
+                element.style.padding = '0';
+            });
+        }
+
+        function cetakBeritaAcaraTasmi(id) {
+            // Tombol "📄 Surat Hasil" membuka pratinjau surat terlebih dahulu (aman di HP),
+            // unduhan PDF dijalankan lewat tombol "⬇️ Unduh PDF (A4)" pada pratinjau.
+            bukaPratinjauTasmi(id);
+        }
+
         // =========================================================================
         // 8G. MENU KELAS 6: CAPAIAN HAFALAN JUZ 29 & 30 + LAPORAN PDF
         // =========================================================================
@@ -4735,10 +5247,10 @@
                             <select id="k6SiswaSel${suf}" onchange="kelas6RenderNilai('${peran}')" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm bg-white font-bold text-emerald-800 focus:ring-2 focus:ring-emerald-500 outline-none"></select>
                         </div>
                         <div>
-                            <button onclick="exportPDFKelas6('${peran}')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-2.5 rounded-xl text-xs">📄 PDF Siswa Ini</button>
+                            <button onclick="pratinjauKelas6Satu('${peran}')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-2.5 rounded-xl text-xs">📄 PDF Siswa Ini</button>
                         </div>
                         <div>
-                            <button onclick="exportPDFKelas6Semua('${peran}')" class="w-full bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2.5 rounded-xl text-xs">⬇️ PDF Semua Siswa Kelas 6</button>
+                            <button onclick="pratinjauKelas6Semua('${peran}')" class="w-full bg-slate-700 hover:bg-slate-800 text-white font-bold px-3 py-2.5 rounded-xl text-xs">⬇️ PDF Semua Siswa Kelas 6</button>
                         </div>
                     </div>
 
@@ -4760,28 +5272,15 @@
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
                     <div>
                         <h3 class="font-bold text-slate-800 text-sm">⚙️ Pengaturan Kop &amp; Tanda Tangan Laporan Kelas 6</h3>
-                        <p class="text-xs text-slate-500">Dipakai pada PDF laporan capaian hafalan (tersimpan real-time). Nama guru pembimbing kosong akan mengikuti halaqah siswa.</p>
+                        <p class="text-xs text-slate-500">Kop surat laporan kelas 6 <strong>disamakan</strong> dengan Surat Keterangan Hasil Tasmi' — diatur lewat menu <strong>📄 Surat &amp; Kop</strong> di ujung tab (identitas, logo kiri-kanan, letak tanda tangan). Kolom di bawah khusus laporan kelas 6.</p>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lembaga</label>
-                            <input type="text" id="k6CfgLembaga${suf}" oninput="kelas6UbahKonfig('lembaga', this.value)" placeholder="Contoh: MTs Darul Qur'an" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lembaga</label>
-                            <input type="text" id="k6CfgAlamat${suf}" oninput="kelas6UbahKonfig('alamat', this.value)" placeholder="Contoh: Kotagajah, Lampung Tengah" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat Tanda Tangan</label>
-                            <input type="text" id="k6CfgTempat${suf}" oninput="kelas6UbahKonfig('tempat', this.value)" placeholder="Contoh: Kotagajah" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Koordinator Bidang Tahfidz</label>
-                            <input type="text" id="k6CfgKoordinator${suf}" oninput="kelas6UbahKonfig('koordinator', this.value)" placeholder="Nama koordinator" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
-                        </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Guru Pembimbing Kelas 6</label>
                             <input type="text" id="k6CfgGuruKelas${suf}" oninput="kelas6UbahKonfig('guruKelas', this.value)" placeholder="Kosongkan = otomatis dari halaqah siswa" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="button" onclick="pindahKeMenuSurat()" class="w-full sm:w-auto text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg px-3 py-2">📄 Buka Menu Surat &amp; Kop</button>
                         </div>
                     </div>
                 </div>
@@ -5105,8 +5604,9 @@
 
         function kelas6UbahKonfig(field, nilai) {
             dataKelas6.konfig[field] = String(nilai === undefined || nilai === null ? '' : nilai);
-            // Simpan langsung agar tidak tertimpa snapshot lama dari listener real-time
-            simpanKeFirebase();
+            // Buffer menu "📄 Surat & Kop": tersimpan saat tombol "💾 Simpan Perubahan" ditekan
+            konfigKelas6BelumDisimpan[field] = dataKelas6.konfig[field];
+            tandaiPengaturanSuratBerubah();
         }
 
         function isiKonfigKelas6Ui(peran) {
@@ -5189,8 +5689,22 @@
         function kelas6HalamanPdf(idSantri, terakhir = true) {
             const s = dataSantri.find(x => x.id === idSantri);
             if (!s) return '';
-            const cfg = dataKelas6.konfig || {};
-            const guruText = (cfg.guruKelas || '').trim() || (dataGuru.filter(g => g.halaqah === s.halaqah).map(g => g.nama).join(', ') || '-');
+            const cfgK6 = dataKelas6.konfig || {};
+            // Kop surat DISAMAKAN dengan menu "📄 Surat & Kop" (pengaturan bersama tasmi' & kelas 6).
+            // Nilai lama di dataKelas6.konfig tetap dipakai sebagai cadangan bila pengaturan bersama kosong.
+            const cfgS = pengaturanTasmi || {};
+            const kopCfg = {
+                lembaga: (cfgS.lembaga || cfgK6.lembaga || 'MUTQIN').trim(),
+                bidang: (cfgS.bidang || '').trim(),
+                alamat: (cfgS.alamat || cfgK6.alamat || '').trim(),
+                kontak: (cfgS.kontak || '').trim(),
+                logoKiri: cfgS.logoKiri || '',
+                logoKanan: cfgS.logoKanan || ''
+            };
+            const tempatTtd = (cfgS.tempat || cfgK6.tempat || 'Kotagajah').trim();
+            const koordinatorTtd = (cfgS.koordinator || cfgK6.koordinator || '').trim();
+            const posisiTtd = (cfgS.posisiTtd || 'kanan');
+            const guruText = (cfgK6.guruKelas || '').trim() || (dataGuru.filter(g => g.halaqah === s.halaqah).map(g => g.nama).join(', ') || '-');
             const ringkas = kelas6Ringkasan(idSantri);
             const tanggalSurat = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -5227,12 +5741,7 @@
             `;
 
             const kopIdentitas = `
-                <div style="text-align: center;">
-                    <h2 style="font-size: 15pt; font-weight: bold; margin: 0; text-transform: uppercase; letter-spacing: 1px;">${escapeHtmlMutqin(cfg.lembaga || 'MUTQIN')}</h2>
-                    ${cfg.alamat ? `<p style="font-size: 9.5pt; margin: 2px 0 0 0;">${escapeHtmlMutqin(cfg.alamat)}</p>` : ''}
-                </div>
-                <div style="border-top: 3px solid #000; margin-top: 5px;"></div>
-                <div style="border-top: 1px solid #000; margin-top: 1.5px; margin-bottom: 12px;"></div>
+                ${htmlKopSuratTasmi(kopCfg)}
 
                 <div style="text-align: center; margin-bottom: 12px;">
                     <h3 style="font-size: 12.5pt; font-weight: bold; margin: 0; text-decoration: underline;">LAPORAN CAPAIAN HAFALAN AL-QUR'AN</h3>
@@ -5258,16 +5767,40 @@
 
                 <p style="font-size: 10pt; margin: 12px 0 0 0; text-align: justify; line-height: 1.5;">Demikian laporan capaian hafalan siswa kelas 6 ini kami sampaikan untuk menjadi bahan informasi orang tua/wali serta bahan tindak lanjut pembinaan tahfizh selanjutnya.</p>
 
-                <div style="width: 100%; display: flex; justify-content: space-between; margin-top: 14px;">
+                <div style="width: 100%; display: flex; justify-content: ${posisiTtd === 'tengah' ? 'center' : 'space-between'}; margin-top: 14px;">
+                    ${posisiTtd === 'kiri' ? `
+                    <div style="width: 45%; text-align: center;">
+                        <p style="margin: 0;">${escapeHtmlMutqin(tempatTtd)}, ${tanggalSurat}</p>
+                        <p style="margin: 0;">Koordinator Bidang Tahfidz,</p>
+                        <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${koordinatorTtd ? escapeHtmlMutqin(koordinatorTtd) : '( ........................................ )'}</p>
+                    </div>
+                    <div style="width: 45%; text-align: center;">
+                        <p style="margin: 0;">Guru Pembimbing,</p>
+                        <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${escapeHtmlMutqin(guruText !== '-' ? guruText : '( ........................................ )')}</p>
+                    </div>
+                    ` : posisiTtd === 'tengah' ? `
+                    <div style="width: 60%; text-align: center;">
+                        <p style="margin: 0;">${escapeHtmlMutqin(tempatTtd)}, ${tanggalSurat}</p>
+                        <p style="margin: 0;">Koordinator Bidang Tahfidz,</p>
+                        <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${koordinatorTtd ? escapeHtmlMutqin(koordinatorTtd) : '( ........................................ )'}</p>
+                    </div>
+                </div>
+                <div style="width: 100%; display: flex; justify-content: center; margin-top: 14px;">
+                    <div style="width: 60%; text-align: center;">
+                        <p style="margin: 0;">Guru Pembimbing,</p>
+                        <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${escapeHtmlMutqin(guruText !== '-' ? guruText : '( ........................................ )')}</p>
+                    </div>
+                    ` : `
                     <div style="width: 45%; text-align: center;">
                         <p style="margin: 0;">Guru Pembimbing,</p>
                         <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${escapeHtmlMutqin(guruText !== '-' ? guruText : '( ........................................ )')}</p>
                     </div>
                     <div style="width: 45%; text-align: center;">
-                        <p style="margin: 0;">${escapeHtmlMutqin(cfg.tempat || 'Kotagajah')}, ${tanggalSurat}</p>
+                        <p style="margin: 0;">${escapeHtmlMutqin(tempatTtd)}, ${tanggalSurat}</p>
                         <p style="margin: 0;">Koordinator Bidang Tahfidz,</p>
-                        <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${cfg.koordinator ? escapeHtmlMutqin(cfg.koordinator) : '( ........................................ )'}</p>
+                        <p style="margin: 46px 0 0 0; font-weight: bold; text-decoration: underline;">${koordinatorTtd ? escapeHtmlMutqin(koordinatorTtd) : '( ........................................ )'}</p>
                     </div>
+                    `}
                 </div>
             `;
 
@@ -5311,35 +5844,49 @@
             document.getElementById('isiKelas6Pdf').innerHTML = htmlHalaman;
             const element = document.getElementById('pdfKelas6Container');
             element.style.display = 'block';
-            window.mutqinToast('⏳ Membuat PDF ' + namaFile + ' — mohon tunggu, unduhan akan dimulai otomatis.');
-            html2pdf().set({
+            element.style.width = LEBAR_KANVAS_POTRET + 'px'; // identik dengan lebar pratinjau (A4 potret)
+            return kirimPdfGenerik(element, {
                 margin: [10, 8, 10, 8],
-                filename: namaFile,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                pagebreak: { mode: ['css', 'legacy'] }
-            }).from(element).save().then(() => {
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }, namaFile).then(() => {
                 element.style.display = 'none';
-            }).catch(() => {
-                element.style.display = 'none';
+                element.style.width = '';
             });
         }
 
-        function exportPDFKelas6(peran) {
+        // Pratinjau Laporan Capaian Hafalan Kelas 6 (satu siswa) — isi sama persis dengan PDF
+        function pratinjauKelas6Satu(peran) {
             const idSantri = kelas6SiswaTerpilih(peran);
             const s = dataSantri.find(x => x.id === idSantri);
             if (!s) return alert('Pilih siswa kelas 6 terlebih dahulu (tambahkan di bagian kelola daftar jika belum ada).');
-            kelas6JalankanPdf(kelas6HalamanPdf(idSantri, true), `Laporan_Capaian_Hafalan_Kelas6_${(s.nama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
+            const html = kelas6HalamanPdf(idSantri, true);
+            const jumlahHalaman = hitungHalamanPratinjau(html, LEBAR_KANVAS_POTRET, Math.floor(277 * LEBAR_KANVAS_POTRET / 194 * 0.96));
+            bukaPratinjauSuratUmum({
+                judul: 'Pratinjau Laporan Capaian Hafalan — ' + (s.nama || 'Siswa'),
+                html: html,
+                tandaiHalaman: true,
+                orientasi: 'potret',
+                info: `Kertas A4 potret • ${jumlahHalaman} halaman • garis putus-putus = batas halaman yang dijamin; sisanya terbagi otomatis di antara baris (baris utuh).`,
+                unduh: () => kelas6JalankanPdf(html, `Laporan_Capaian_Hafalan_Kelas6_${(s.nama || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_')}.pdf`)
+            });
         }
 
-        function exportPDFKelas6Semua(peran) {
+        // Pratinjau untuk SELURUH siswa kelas 6 (multi-halaman)
+        function pratinjauKelas6Semua(peran) {
             if (!dataKelas6.siswa.length) return alert('Belum ada siswa pada daftar kelas 6.');
             const ids = dataKelas6.siswa.slice();
             const halaman = ids.map((id, i) => kelas6HalamanPdf(id, i === ids.length - 1)).filter(Boolean);
             if (!halaman.length) return alert('Data siswa kelas 6 tidak ditemukan.');
-            if (!confirm(`Cetak PDF laporan capaian hafalan untuk ${halaman.length} siswa kelas 6?`)) return;
-            kelas6JalankanPdf(halaman.join(''), 'Laporan_Capaian_Hafalan_Kelas6_MUTQIN.pdf');
+            const html = halaman.join('');
+            const jumlahHalaman = hitungHalamanPratinjau(html, LEBAR_KANVAS_POTRET, Math.floor(277 * LEBAR_KANVAS_POTRET / 194 * 0.96));
+            bukaPratinjauSuratUmum({
+                judul: `Pratinjau Laporan Kelas 6 — ${halaman.length} siswa`,
+                html: html,
+                tandaiHalaman: true,
+                orientasi: 'potret',
+                info: `Kertas A4 potret • ${jumlahHalaman} halaman • garis putus-putus = batas halaman yang dijamin; sisanya terbagi otomatis di antara baris (baris utuh).`,
+                unduh: () => kelas6JalankanPdf(html, 'Laporan_Capaian_Hafalan_Kelas6_MUTQIN.pdf')
+            });
         }
 
         // =========================================================================
